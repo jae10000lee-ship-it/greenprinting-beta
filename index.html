@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v114</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v115</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -645,7 +645,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v114</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v115</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -7464,7 +7464,7 @@ function teMove(){}
   function ask(){
     if(box) return;
     box=document.createElement("div"); box.className="gp-exit"; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true");
-    box.innerHTML='<div class="gp-exit-c"><b>그린프린팅 편집기를 종료할까요?</b><p>작업 내용은 이 기기에 그대로 남습니다.<br>한글 파일은 [저장·공유]에서 먼저 받아 두세요.</p><div class="gp-exit-b"><button type="button" data-x="stay" class="pri">계속 작업</button><button type="button" data-x="quit">종료</button></div></div>';
+    box.innerHTML='<div class="gp-exit-c"><b>그린프린팅 편집기를 종료할까요?</b><p>작업 내용은 이 기기에 그대로 남습니다.</p><div class="gp-exit-b"><button type="button" data-x="stay" class="pri">계속 작업</button><button type="button" data-x="quit">종료</button></div></div>';
     box.addEventListener("click", e=>{
       const b=e.target.closest("[data-x]");
       if(!b){ if(e.target===box) hide(); return; }
