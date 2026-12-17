@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v120</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v121</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -652,7 +652,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v120</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v121</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -6855,7 +6855,7 @@ $("aiModal").addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.preventDefa
 $("aiOk").onclick=()=>{ try{ const msg=aiImport(aiParse($("aiText").value)); aiClose(); toast(msg); }catch(err){ console.warn(err); $("aiErr").textContent=err.message||"불러오지 못했습니다."; } };
 /* ===== 모바일 4단 탭 (문구 / 시안·크기 / 다듬기 / 저장·공유) ===== */
 const MT_MQ = window.matchMedia("(max-width:900px)");
-let MTAB = (()=>{ try{ return localStorage.getItem("gp-mtab")||"text"; }catch(_){ return "text"; } })();
+let MTAB = "size";   /* v121: 휴대폰은 열 때마다 시안·크기 탭부터 (PC 순서와 같게) */
 function mtLayout(){ return ["appBanner","appNameplate","appLabel"].map($).find(el=>el && !el.hidden) || $("appBanner"); }
 function mtApply(rerender){
   const on=MT_MQ.matches; document.body.classList.toggle("mtabs", on);
