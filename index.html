@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v113</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v114</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -636,11 +636,16 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 .te-dz canvas{display:block;max-width:108px;max-height:56px}
 .te-f{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:6px;margin:6px 0}
 .te-f>span{font-size:13px;color:var(--muted);font-weight:600}
+.gp-exit{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.gp-exit-c{background:var(--panel);color:var(--ink);border-radius:16px;max-width:340px;width:100%;padding:22px 20px 16px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.gp-exit-c b{display:block;font-size:18px;margin-bottom:8px}.gp-exit-c p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.55}
+.gp-exit-b{display:flex;gap:8px}.gp-exit-b button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.gp-exit-b button.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 </style>
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v113</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v114</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -7441,6 +7446,46 @@ function teMove(){}
   const f1=npSelHint; npSelHint=function(){ const r=f1.apply(this,arguments); if(TE.on) teSyncSoon(); return r; };
   const f2=histBtns; histBtns=function(){ const r=f2.apply(this,arguments); try{ const u=$("gpUndo"), rd=$("gpRedo"); $("teUndo").disabled=u.disabled; $("teRedo").disabled=rd.disabled; }catch(_){} if(TE.on) teSyncSoon(); return r; }; }
 
+
+/* v114: 앱 종료 확인 (설치한 웹앱·휴대폰·PC 창 닫기) */
+(function(){
+  let inFrame=true; try{ inFrame = window.top!==window; }catch(_){}
+  if(inFrame) return;
+  const mm=q=>{ try{ return matchMedia(q).matches; }catch(_){ return false; } };
+  const standalone=()=>mm("(display-mode: standalone)")||mm("(display-mode: fullscreen)")||mm("(display-mode: minimal-ui)")||navigator.standalone===true;
+  window.__gpLeave=false;
+  addEventListener("beforeunload", e=>{ if(window.__gpLeave) return; e.preventDefault(); e.returnValue=""; return ""; });
+  if(!(standalone()||mm("(pointer:coarse)"))) return;
+  let armed=false, box=null;
+  function arm(){ if(window.__gpLeave==="tap") window.__gpLeave=false; if(armed||window.__gpLeave) return; armed=true; try{ history.pushState({gpGuard:1},""); }catch(_){ armed=false; } }
+  addEventListener("pointerdown", arm, true);
+  addEventListener("keydown", arm, true);
+  function hide(){ if(box){ box.remove(); box=null; } }
+  function ask(){
+    if(box) return;
+    box=document.createElement("div"); box.className="gp-exit"; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true");
+    box.innerHTML='<div class="gp-exit-c"><b>그린프린팅 편집기를 종료할까요?</b><p>작업 내용은 이 기기에 그대로 남습니다.<br>한글 파일은 [저장·공유]에서 먼저 받아 두세요.</p><div class="gp-exit-b"><button type="button" data-x="stay" class="pri">계속 작업</button><button type="button" data-x="quit">종료</button></div></div>';
+    box.addEventListener("click", e=>{
+      const b=e.target.closest("[data-x]");
+      if(!b){ if(e.target===box) hide(); return; }
+      if(b.dataset.x==="stay"){ hide(); return; }
+      window.__gpLeave=true; hide();
+      try{ if(armed){ armed=false; history.back(); } }catch(_){}
+      setTimeout(()=>{ try{ window.close(); }catch(_){} setTimeout(()=>{ window.__gpLeave="tap"; toast("뒤로가기를 한 번 더 누르면 종료됩니다."); },300); },250);
+    });
+    document.body.appendChild(box);
+    setTimeout(()=>{ try{ box&&box.querySelector(".pri").focus(); }catch(_){} },0);
+  }
+  addEventListener("popstate", ()=>{
+    armed=false;
+    if(window.__gpLeave) return;
+    arm();
+    if(box){ hide(); return; }
+    if(typeof TE!=="undefined" && TE.on){ try{ teClose(); }catch(_){} return; }
+    ask();
+  });
+  window.gpExitAsk=ask;
+})();
 </script>
 <style id="gpPwaCss">#gpInstall{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99990;border:0;border-radius:999px;padding:9px 14px;background:#1F6E4A;color:#fff;font:600 13px/1 system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}#gpInstall .x{margin-left:8px;opacity:.75}@media (display-mode:standalone){#gpInstall{display:none!important}}body.te-on #gpInstall{display:none!important}</style>
 <script>(function(){
