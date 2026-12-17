@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v116</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v117</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -645,7 +645,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v116</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v117</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -3259,7 +3259,7 @@ function sectionXml(model, R, images){
   const LS = model.design && model.design.layout ? 110 : 100;
   const emptyPara = ()=>`<hp:p id="0" paraPrIDRef="${R.para({align:"LEFT",ls:100,left:0})}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${R.char({size:100,color:"#000000",font:0,ratio:100,spacing:0,bold:false})}"/></hp:p>`;
   const emPara = (lay)=>{
-    const pp = R.para({align:lay.align||"CENTER",ls:100,left:lay.align==="LEFT"?(lay.indent||0):0});
+    const pp = R.para({align:lay.align||"CENTER",ls:100,left:0});
     const runs = lay.items.map((it,k)=>{
       if(it.e._ghost) return "";
       const img = images.get(it.e.src);
@@ -3271,7 +3271,8 @@ function sectionXml(model, R, images){
   };
   const textParas = (T)=>{
     const st=T.style;
-    const pp = R.para({align:st.align, ls:LS, left:T.indent, right:T.rightM||0});
+    const inCell=true;   /* v117: 들여쓰기는 칸 여백으로 (모바일 뷰어가 문단 여백을 두 배로 읽어 줄이 넘치던 문제) */
+    const pp = R.para({align:st.align, ls:LS, left:inCell?0:T.indent, right:inCell?0:(T.rightM||0)});
     const fid = FONTS.indexOf(st.font);
     const base = {size:Math.round(T.size), color:st.color, font:fid, ratio:Math.round(T.ratio), spacing:Math.max(-50,Math.min(50,st.spacing||0)), bold:!!st.bold};
     return T.lines.map((line,li)=>{
@@ -3296,7 +3297,9 @@ function sectionXml(model, R, images){
       const bf = R.border(c.fill, c.b);
       const inner = c.emblems ? emPara(c.emblems) : c.text ? textParas(c.text) : emptyPara();
       const cm = (c.emblems||c.text) ? CM : 0, cmt = c.mt ?? cm, cmb = c.mb ?? cm;
-      return `<hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="${bf}"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="${c.va||"CENTER"}" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">${inner}</hp:subList><hp:cellAddr colAddr="${c.c}" rowAddr="${c.r}"/><hp:cellSpan colSpan="${c.cs}" rowSpan="${c.rs}"/><hp:cellSz width="${c.w}" height="${c.h}"/><hp:cellMargin left="${cm}" right="${cm}" top="${cmt}" bottom="${cmb}"/></hp:tc>`;
+      const xl = c.emblems ? (c.emblems.align==="LEFT" ? Math.max(0,Math.round(c.emblems.indent||0)) : 0) : (c.text ? Math.max(0,Math.round(c.text.indent||0)) : 0);
+      const xr = !c.emblems && c.text ? Math.max(0,Math.round(c.text.rightM||0)) : 0;
+      return `<hp:tc name="" header="0" hasMargin="1" protect="0" editable="0" dirty="0" borderFillIDRef="${bf}"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="${c.va||"CENTER"}" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">${inner}</hp:subList><hp:cellAddr colAddr="${c.c}" rowAddr="${c.r}"/><hp:cellSpan colSpan="${c.cs}" rowSpan="${c.rs}"/><hp:cellSz width="${c.w}" height="${c.h}"/><hp:cellMargin left="${cm+xl}" right="${cm+xr}" top="${cmt}" bottom="${cmb}"/></hp:tc>`;
     }).join("") + "</hp:tr>";
   }
   const freePics = (model.free||[]).map((f,k)=>{ const img=images.get(f.e.src), ow=img.ow, oh=img.oh, w=f.w, h=f.h, id=oid++;
