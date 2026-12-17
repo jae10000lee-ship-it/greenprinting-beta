@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>그린프린팅 편집기 v112</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>그린프린팅 편집기 v113</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -577,7 +577,7 @@ input[type=number][aria-invalid="true"]{border-color:#c92a2a!important;box-shado
 body.te-on{overflow:hidden}
 @media (max-width:900px), (pointer:coarse){ #gpSym{display:none!important} }
 body.te-on #pvFloat,body.te-on #lbDelLayer,body.te-on .qe,body.te-on .ctxmenu{display:none!important}
-body.te-on .toast{z-index:45;bottom:calc(44vh + 10px)}
+body.te-on .toast{z-index:45;bottom:auto;top:calc(64px + env(safe-area-inset-top,0px))}
 body.te-il .toast{bottom:auto;top:70px}
 .te .ilbar{display:none!important}
 body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
@@ -640,7 +640,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v112</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v113</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -1653,15 +1653,19 @@ function bigApply0(st){
     return Math.min(...n.map(c=>c.text.size)) >= Math.min(...b.map(c=>c.text.size))*0.99; });
   return m; }
 // 줄 맞춤: 맨 윗줄의 시작 자리에 다른 줄의 시작을 맞춤(왼쪽 맞춤). 문구 앞 띄어쓰기는 그만큼 들여 씀
-function blockLineW(T, line){ const sty=T.style||{}, sp=(sty.spacing||0)/100, css=cssFont(sty,100); const t=line.replace(/\s+$/,""); return (measEm(t,css) + [...t].length*sp)*T.size*(T.ratio||100)/100; }
-function blockAlign(m, st){ const ba=st.blockAl||{};
+function blockLineW(T, line){ const sty=T.style||{}, sp=(sty.spacing||0)/100, css=cssFont(sty,100); const t=line.replace(/\s+$/,""); return (fitEm(t,css) + [...t].length*sp)*T.size*(T.ratio||100)/100; }
+/* v113: 입간판·안내문 아랫줄이 ▣ 같은 머리기호 목록(2줄 이상)이면 따로 고르지 않았을 때 기본 '줄 맞춤'(왼쪽 맞춰 가운데) */
+function blockAuto(st){ try{ if((st.kind||"banner")==="banner" || (st.align&&st.align.bottom) || (st.blockAl && "bottom" in st.blockAl)) return {};
+  const L=String(st.bottom||"").split("\n").map(x=>x.trim()).filter(Boolean); return L.length>=2 && L.every(l=>B_HEAD.test(l)) ? {bottom:true} : {}; }catch(e){ return {}; } }
+function blockAlign(m, st){ const au=blockAuto(st), ba={...au, ...(st.blockAl||{})};
   for(const k of ["top","main","bottom"]){ if(!ba[k]) continue;
     const cs=m.cells.filter(c=>c.key===k && c.text && !c.text.list && c.text.lines && c.text.lines.some(l=>l.trim())).sort((a,b)=>a.y-b.y||a.x-b.x); if(!cs.length) continue;
     const src=String(st[k]||"").split("\n");
     for(const c of cs){ const T=c.text; T.lines=T.lines.map(l=>{ const t=l.trim(); if(!t) return l; const sl=src.find(x=>x.trim()===t && /^[\s\u3000]/.test(x)); return sl ? sl.match(/^[\s\u3000]*/)[0].replace(/\t/g,"  ")+t : t; });
       T._bw=Math.max(...T.lines.map(l=>blockLineW(T,l))); }
     const top=cs[0], T0=top.text, l0=T0.lines.find(l=>l.trim())||"";
-    let X0=top.x+CM+(top.w-2*CM-(T0.rightM||0)-blockLineW(T0,l0))/2;
+    const lw0 = au[k] ? Math.max(...cs.map(c=>c.text._bw)) : blockLineW(T0,l0);   // 자동 줄 맞춤은 가장 긴 줄 기준으로 가운데
+    let X0=top.x+CM+(top.w-2*CM-(T0.rightM||0)-lw0)/2;
     const lo=Math.max(...cs.map(c=>c.x+CM)), hi=Math.min(...cs.map(c=>c.x+c.w-CM-(c.text.rightM||0)-c.text._bw));
     X0 = hi>=lo ? Math.max(lo, Math.min(hi, X0)) : lo;
     for(const c of cs){ const T=c.text, room=Math.max(0, c.w-2*CM-(T.rightM||0)-T._bw);
@@ -3982,7 +3986,9 @@ function bnFloat(){ const f=$("pvFloat"), cv=$("pv"), m=render.m; if(!f) return;
   const left=cr.left-sr.left+box.x*sc, top=cr.top-sr.top+(box.y+box.h)*sc+6;
   const fw=f.offsetWidth, fh=f.offsetHeight;
   f.style.left=Math.max(4,Math.min(st.clientWidth-fw-4, left))+"px";
-  f.style.top=Math.min(top, cr.bottom-sr.top+4)+"px"; }
+  let tp=Math.min(top, cr.bottom-sr.top+4); const bt=cr.top-sr.top+box.y*sc, bb=cr.top-sr.top+(box.y+box.h)*sc;
+  if(tp < bb+2 && bt-fh-6 >= 0) tp=bt-fh-6;   // v113: 고른 것을 가리지 않게 위로
+  f.style.top=tp+"px"; }
 (function(){
   const f=$("pvFloat");
   f.addEventListener("pointerdown",e=>e.stopPropagation());
@@ -4079,7 +4085,7 @@ function bnFloat(){ const f=$("pvFloat"), cv=$("pv"), m=render.m; if(!f) return;
       const st=e.shiftKey?5:1;
       if(e.key==="+"||e.key==="="){ bnEmScale(r.e,(r.e.scale||85)+5); e.preventDefault(); }
       else if(e.key==="-"||e.key==="_"){ bnEmScale(r.e,(r.e.scale||85)-5); e.preventDefault(); }
-      else if(r.e.free && e.key.startsWith("Arrow")){ const f=r.e.free, q=st*0.005, cl=v=>Math.max(0,Math.min(1,v)); r.e.free={x:cl(f.x+(e.key==="ArrowLeft"?-q:e.key==="ArrowRight"?q:0)), y:cl(f.y+(e.key==="ArrowUp"?-q:e.key==="ArrowDown"?q:0))}; changed(); e.preventDefault(); }
+      else if(r.e.free && e.key.startsWith("Arrow")){ const f=r.e.free, q=st*0.01, cl=v=>Math.max(0,Math.min(1,v)); r.e.free={x:cl(f.x+(e.key==="ArrowLeft"?-q:e.key==="ArrowRight"?q:0)), y:cl(f.y+(e.key==="ArrowUp"?-q:e.key==="ArrowDown"?q:0))}; changed(); e.preventDefault(); }
       else if(e.key==="ArrowUp"||e.key==="ArrowDown"){ bnEmY(r.key, ((S.emY&&S.emY[r.key])||0) + (e.key==="ArrowUp"?-1:1)*st); e.preventDefault(); }
       else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){ bnEmX(r.key, ((S.emX&&S.emX[r.key])||0) + (e.key==="ArrowLeft"?-1:1)*st*0.5); e.preventDefault(); }
       return; }
@@ -4594,8 +4600,21 @@ function bnEmFree(E, on){ if(on){ const r=bnEmRects().find(r=>r.e===E), m=render
     const B=Math.min(m.tw,m.th)*0.2; if(r) { E.scale=Math.max(10,Math.min(400,Math.round(r.h/B*100))); E.stretch=Math.round(r.w/(r.h*E.pw/E.ph)*100); } toast("이제 칸에 묶이지 않고 아무 곳에나 끌어 놓을 수 있습니다. 글자 칸은 그만큼 넓어집니다."); }
   else { delete E.free; if(E.hold){ E.scale=E.hold.scale; E.stretch=E.hold.stretch; delete E.hold; } else { E.scale=85; E.stretch=100; } } renderEmblems(); changed(); setTimeout(bnFloat,0); }
 function bnPtOf(px,py){ const m=render.m; if(!m || py==null) return null; const cl=v=>Math.max(0.02,Math.min(0.98,v)); return {x:cl((px/render.sc-m.m)/m.tw), y:cl((py/render.sc-m.m)/m.th)}; }
+/* v113: 입간판처럼 자유 배치일 때 글자·엠블럼과 겹치지 않는 빈 자리(아래쪽부터)로 */
+function bnFreeSpot(E){ if(!bnFree() || !E || !E.free) return false; try{ cancelAnimationFrame(raf); render(); }catch(_){}
+  const m=render.m, r=bnEmRects().find(r=>r.e===E); if(!m || !r) return false;
+  const k=render.sc*glDpr(), boxes=[];
+  for(const g of glRuns()){ const w=g.offs[g.offs.length-1]||0; boxes.push({x0:g.x0/k, x1:(g.x0+w)/k, y0:(g.y-g.h/2)/k, y1:(g.y+g.h/2)/k}); }
+  for(const o of bnEmRects()) if(o.e!==E) boxes.push({x0:o.x, x1:o.x+o.w, y0:o.y, y1:o.y+o.h});
+  for(const c of m.cells) if(c.key==="arrow") boxes.push({x0:c.x+m.m, x1:c.x+m.m+c.w, y0:c.y+m.m, y1:c.y+m.m+c.h});
+  const f0=E.free, cx0=r.x+r.w/2, cy0=r.y+r.h/2, pad=Math.min(r.w,r.h)*0.12;
+  const hit=(cx,cy)=>boxes.some(b=>cx-r.w/2-pad<b.x1 && cx+r.w/2+pad>b.x0 && cy-r.h/2-pad<b.y1 && cy+r.h/2+pad>b.y0);
+  const inside=(cx,cy)=>cx-r.w/2>=m.m && cx+r.w/2<=m.m+m.tw && cy-r.h/2>=m.m && cy+r.h/2<=m.m+m.th;
+  for(let fy=0.92; fy>=0.06; fy-=0.02) for(const fx of [0.5,0.35,0.65,0.2,0.8]){ const cx=cx0+(fx-f0.x)*m.tw, cy=cy0+(fy-f0.y)*m.th;
+    if(inside(cx,cy) && !hit(cx,cy)){ E.free={x:fx, y:Math.round(fy*1000)/1000}; changed(); return true; } }
+  return false; }
 function bnArAdd(side, dir, pt, style){ style=style||AR_LAST; AR_LAST=style; const col=bnArColor(), a=arrowPng(dir,col,null,style); EM_NEXT_SIDE=side; addEmblem(`화살표 ${ARROWS[dir]}`, a.src, a.pw, a.ph, false);
-  const E=S.emblems[S.emblems.length-1]; E.arrow={dir, color:col, style}; E.scale=90; if(pt){ E.free=pt; E.scale=100; } PVSEL.em=E; PVSEL.key=null; renderEmblems(); changed(); bnSelHint(); toast(window.TE && TE.on ? "화살표를 넣었습니다. 손가락으로 끌어서 옮기고, 아래에서 방향·모양·색·크기를 고르세요." : "화살표를 넣었습니다. 끌어서 옮기고, 위 도구막대 '모양 ▾'이나 우클릭으로 모양·방향·색을 바꿉니다."); }
+  const E=S.emblems[S.emblems.length-1]; E.arrow={dir, color:col, style}; E.scale=90; if(pt){ E.free=pt; E.scale=100; } PVSEL.em=E; PVSEL.key=null; renderEmblems(); changed(); bnSelHint(); if(!(window.TE && TE.on)) setTimeout(()=>{ try{ $("pv").focus({preventScroll:true}); }catch(_){} },0); toast(window.TE && TE.on ? "화살표를 넣었습니다. 손가락으로 끌어서 옮기고, 아래에서 방향·모양·색·크기를 고르세요." : "화살표를 넣었습니다. 끌어서 옮기고, 위 도구막대 '모양 ▾'이나 우클릭으로 모양·방향·색을 바꿉니다."); }
 function bnArSet(E, o){ const ar={...(E.arrow||{dir:"right",color:bnArColor()}), ...o}, a=arrowPng(ar.dir, ar.color, ar.th, ar.style); if(o.style) AR_LAST=o.style; E.arrow=ar; E.src=a.src; E.pw=a.pw; E.ph=a.ph; E.name=`화살표 ${ARROWS[ar.dir]}`; renderEmblems(); changed(); }
 function bnDesignArrowOff(){ S.ex={...S.ex, dir:"none"}; const sl=$("ex_dir"); if(sl) sl.value="none"; PVSEL.key=null; bnSelHint(); changed(); toast("시안의 화살표를 뺐습니다. 시안 빈 곳을 우클릭하면 다시 넣을 수 있습니다."); }
 function bnEmAddItems(px, py){ const side = px < $("pv").clientWidth/2 ? "left" : "right", nm=side==="left"?"왼쪽":"오른쪽", D=DESIGNS[S.design]||{}, pt=bnPtOf(px,py);
@@ -4846,7 +4865,7 @@ $("lbReuseTog").onclick=()=>{ const b=$("lbReuseTog"), on=b.getAttribute("aria-e
 
 
 document.querySelectorAll(".mvb[data-mv]").forEach(b=>b.onclick=()=>{ const k=b.dataset.mv; mvSet(k, ((S.yoff&&S.yoff[k])||0) + (+b.dataset.d)); });
-function alNow(k){ return (S.blockAl&&S.blockAl[k]) ? "BLOCK" : effAlign(k); }
+function alNow(k){ return ({...blockAuto(S), ...(S.blockAl||{})})[k] ? "BLOCK" : effAlign(k); }
 function alSet(k, a){ const b={...(S.blockAl||{})}; if(a==="BLOCK"){ b[k]=true; const o={...(S.align||{})}; delete o[k]; S.align=o; } else { delete b[k]; S.align={...(S.align||{}), [k]:a}; } S.blockAl=b; syncAlignFix(); changed(); }
 const AL_OPTS=[["LEFT","왼쪽"],["CENTER","가운데"],["RIGHT","오른쪽"],["BLOCK","줄 맞춤"]];
 function effAlign(k){ const D=DESIGNS[S.design]; if(S.align&&S.align[k]) return S.align[k]; const t=D.text&&D.text[k]; if(t&&t.align) return t.align; return k==="main"?"CENTER":"CENTER"; }
@@ -4875,8 +4894,8 @@ $("clearEx").onclick=()=>{ ["top","main","bottom"].forEach(k=>{ if(S[k]) txPush(
 $("addSym").onclick=()=>addBuiltin("symbol");
 $("addAr").onclick=e=>{ const r=e.currentTarget.getBoundingClientRect(), col=bnArColor(), pt={x:.5,y:.5};
   ctxOpen(r.left, r.bottom+4, [{head:"화살표 넣기 — 모양을 고르면 가운데에 들어갑니다"},
-    {row:AR_STYLES.map(([st,nm])=>({img:arIcon(st,col), t:nm, title:`${nm} 넣기`, f:()=>{ bnArAdd("left","right",pt,st); arShapeMenuHint(); }})), grid:true, label:"모양"},
-    {row:["left","right","up","down"].map(d=>({t:ARROWS[d], title:`${arStyleName(AR_LAST)} ${ARROWS[d]} 넣기`, f:()=>bnArAdd("left",d,pt)})), label:`${arStyleName(AR_LAST)} 방향`}]); };
+    {row:AR_STYLES.map(([st,nm])=>({img:arIcon(st,col), t:nm, title:`${nm} 넣기`, f:()=>{ bnArAdd("left","right",{...pt},st); bnFreeSpot(PVSEL.em); arShapeMenuHint(); }})), grid:true, label:"모양"},
+    {row:["left","right","up","down"].map(d=>({t:ARROWS[d], title:`${arStyleName(AR_LAST)} ${ARROWS[d]} 넣기`, f:()=>{ bnArAdd("left",d,{...pt}); bnFreeSpot(PVSEL.em); }})), label:`${arStyleName(AR_LAST)} 방향`}]); };
 function arShapeMenuHint(){ try{ $("pv").scrollIntoView({block:"nearest"}); }catch(_){} }
 function arShapeMenu(E, x, y){ ctxOpen(x, y, [{head:"화살표 모양·방향"},
   {row:AR_STYLES.map(([st,nm])=>({img:arIcon(st,E.arrow.color||"#224970"), t:nm, title:nm, on:true, pressed:(E.arrow.style||"block")===st, f:()=>{ bnArSet(E,{style:st, th:undefined}); setTimeout(bnFloat,0); }})), grid:true, label:"모양 바꾸기"},
@@ -7124,7 +7143,7 @@ function teOpen(fx, fy){ if(TE.on) return; const mode=teMode(), cv=$(TE_CV[mode]
   if(fx!=null && fy!=null){ const r=cv.getBoundingClientRect(); try{ teAd().tap({x:fx*r.width, y:fy*r.height}); }catch(e){ console.warn(e); } }
   try{ histBtns(); }catch(_){} teSync(true); teCenter(); }
 /* 고른 줄이 화면 가운데 오게 */
-function teCenter(){ if(!TE.on || TE.mode!=="bn" || !PVSEL.key) return; let b=null; try{ b=bnKeyBox(PVSEL.key); if(b && PVSEL.bi!=null){ const c=b.cs.find(c=>c.bi===PVSEL.bi); if(c) b={x:c.x+render.m.m, y:c.y+render.m.m, w:c.w, h:c.h}; } }catch(_){} if(!b) return;
+function teCenter(){ if(!TE.on || TE.mode!=="bn" || (!PVSEL.key && !PVSEL.em)) return; let b=null; try{ if(PVSEL.em){ const r=bnEmRects().find(r=>r.e===PVSEL.em); if(r) b={x:r.x, y:r.y, w:r.w, h:r.h}; } else  b=bnKeyBox(PVSEL.key); if(b && PVSEL.bi!=null){ const c=b.cs.find(c=>c.bi===PVSEL.bi); if(c) b={x:c.x+render.m.m, y:c.y+render.m.m, w:c.w, h:c.h}; } }catch(_){} if(!b) return;
   const sc=$("teScroll"), sr=sc.getBoundingClientRect(), cr=TE.cv.getBoundingClientRect(), k=render.sc;
   const x=cr.left-sr.left+sc.scrollLeft+(b.x+b.w/2)*k, y=cr.top-sr.top+sc.scrollTop+(b.y+b.h/2)*k;
   sc.scrollTo({left:Math.max(0,x-sc.clientWidth/2), top:Math.max(0,y-sc.clientHeight/2), behavior:"smooth"}); }
@@ -7262,7 +7281,7 @@ const TE_AD={
         const on=dz.querySelector('[aria-pressed="true"]'); if(on) dz.scrollLeft=Math.max(0,on.offsetLeft-dz.clientWidth/2+on.offsetWidth/2); } },
     vals(){ const ta=$("teTxt"), el=this.src(); if(ta && el && document.activeElement!==ta) ta.value=el.value;
       const k=PVSEL.key; if(k){ const cur=String(teBnCol(k)).toLowerCase(); document.querySelectorAll('#teSheet .te-pc[data-te^="col:"]').forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.te.slice(4).toLowerCase()===cur)));
-        const al=(S.blockAl&&S.blockAl[k])?"BLOCK":((S.align||{})[k]||"CENTER"); document.querySelectorAll('#teSheet [data-te^="al:"]').forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.te.slice(3)===al))); }
+        const al=alNow(k); document.querySelectorAll('#teSheet [data-te^="al:"]').forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.te.slice(3)===al))); }
       document.querySelectorAll('#teDz [data-te^="des:"]').forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.te.slice(4)===S.design))); },
     act(a){ const k=PVSEL.key;
       if(a==="insx"){ TE.ins=null; return; }
@@ -7281,7 +7300,7 @@ const TE_AD={
       if(a==="box"){ TE.box=!TE.box; return; }
       if(a.startsWith("bul:")){ const i=PVSEL.bi; if(i==null) return; const L=bLines(); while(L.length<=i) L.push(""); const o=bSplitItem(L[i]); o.bul=a.slice(4); L[i]=bJoin(o); bCommit(L, true); try{ bItemsUI(); }catch(_){} return; }
       if(a==="emdel"){ if(PVSEL.em) bnEmDel(PVSEL.em); return; }
-      if(a.startsWith("aradd:")){ bnArAdd("left", a.slice(6), {x:.5, y:.5}); teSync(true); return; }
+      if(a.startsWith("aradd:")){ bnArAdd("left", a.slice(6), {x:.5, y:.5}); bnFreeSpot(PVSEL.em); teSync(true); setTimeout(teCenter,80); return; }
       if(a==="symadd"){ const n=S.emblems.length; addBuiltin("symbol"); setTimeout(()=>{ if(S.emblems.length>n){ PVSEL.em=S.emblems[S.emblems.length-1]; PVSEL.key=null; bnSelHint(); scheduleRender(); teSync(true); } },80); return; }
       if(a==="imgadd"){ $("file").click(); return; }
       if(PVSEL.em && PVSEL.em.arrow){ const E=PVSEL.em;

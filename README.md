@@ -1,4 +1,4 @@
-# 그린프린팅 편집기 베타 테스트 (v112)
+# 그린프린팅 편집기 베타 테스트 (v113)
 
 - PRO(전체 기능): https://jae10000lee-ship-it.github.io/greenprinting-beta/
 - 무료(현수막만): https://jae10000lee-ship-it.github.io/greenprinting-beta/free.html
