@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v115</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v116</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -645,7 +645,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v115</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v116</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -7456,10 +7456,18 @@ function teMove(){}
   window.__gpLeave=false;
   addEventListener("beforeunload", e=>{ if(window.__gpLeave) return; e.preventDefault(); e.returnValue=""; return ""; });
   if(!(standalone()||mm("(pointer:coarse)"))) return;
-  let armed=false, box=null;
-  function arm(){ if(window.__gpLeave==="tap") window.__gpLeave=false; if(armed||window.__gpLeave) return; armed=true; try{ history.pushState({gpGuard:1},""); }catch(_){ armed=false; } }
-  addEventListener("pointerdown", arm, true);
-  addEventListener("keydown", arm, true);
+  /* v116: 뒤로가기 막이는 사용자가 누를 때만 쌓는다 (크롬은 누르지 않고 쌓은 기록을 건너뛰어 바로 종료됨) */
+  let armed=false, teArmed=false, skip=0, box=null;
+  function push(st){ try{ history.pushState(st,""); return true; }catch(_){ return false; } }
+  function arm(){ if(window.__gpLeave==="tap") window.__gpLeave=false; if(window.__gpLeave) return;
+    if(!armed) armed=push({gpGuard:1});
+    if(armed && !teArmed && typeof TE!=="undefined" && TE.on) teArmed=push({gpTE:1}); }
+  ["pointerdown","touchstart","keydown"].forEach(t=>addEventListener(t, arm, {capture:true, passive:true}));
+  try{
+    const o1=teOpen; teOpen=function(){ const r=o1.apply(this,arguments); try{ arm(); }catch(_){} return r; };
+    const o2=teClose; teClose=function(){ const was=TE.on; const r=o2.apply(this,arguments); if(was && teArmed && !teClose._pop){ teArmed=false; skip++; try{ history.back(); }catch(_){ skip--; } } return r; };
+    $("teDone").onclick=()=>teClose();
+  }catch(_){}
   function hide(){ if(box){ box.remove(); box=null; } }
   function ask(){
     if(box) return;
@@ -7477,11 +7485,11 @@ function teMove(){}
     setTimeout(()=>{ try{ box&&box.querySelector(".pri").focus(); }catch(_){} },0);
   }
   addEventListener("popstate", ()=>{
+    if(skip>0){ skip--; return; }
+    if(window.__gpLeave) { armed=false; return; }
+    if(teArmed){ teArmed=false; if(typeof TE!=="undefined" && TE.on){ teClose._pop=true; try{ teClose(); }catch(_){} teClose._pop=false; } return; }
     armed=false;
-    if(window.__gpLeave) return;
-    arm();
-    if(box){ hide(); return; }
-    if(typeof TE!=="undefined" && TE.on){ try{ teClose(); }catch(_){} return; }
+    if(typeof TE!=="undefined" && TE.on){ teClose._pop=true; try{ teClose(); }catch(_){} teClose._pop=false; }
     ask();
   });
   window.gpExitAsk=ask;
