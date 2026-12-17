@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>그린프린팅 편집기 (무료) v117</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>그린프린팅 편집기 (무료) v118</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -645,7 +645,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v117</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v118</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -7459,42 +7459,70 @@ function teMove(){}
   window.__gpLeave=false;
   addEventListener("beforeunload", e=>{ if(window.__gpLeave) return; e.preventDefault(); e.returnValue=""; return ""; });
   if(!(standalone()||mm("(pointer:coarse)"))) return;
-  /* v116: 뒤로가기 막이는 사용자가 누를 때만 쌓는다 (크롬은 누르지 않고 쌓은 기록을 건너뛰어 바로 종료됨) */
-  let armed=false, teArmed=false, skip=0, box=null;
-  function push(st){ try{ history.pushState(st,""); return true; }catch(_){ return false; } }
-  function arm(){ if(window.__gpLeave==="tap") window.__gpLeave=false; if(window.__gpLeave) return;
-    if(!armed) armed=push({gpGuard:1});
-    if(armed && !teArmed && typeof TE!=="undefined" && TE.on) teArmed=push({gpTE:1}); }
-  ["pointerdown","touchstart","keydown"].forEach(t=>addEventListener(t, arm, {capture:true, passive:true}));
-  try{
-    const o1=teOpen; teOpen=function(){ const r=o1.apply(this,arguments); try{ arm(); }catch(_){} return r; };
-    const o2=teClose; teClose=function(){ const was=TE.on; const r=o2.apply(this,arguments); if(was && teArmed && !teClose._pop){ teArmed=false; skip++; try{ history.back(); }catch(_){ skip--; } } return r; };
-    $("teDone").onclick=()=>teClose();
-  }catch(_){}
+  /* v118: 뒤로가기 → 종료 확인 창 → (뒤로가기는 창만 닫기) / [종료]만 나가기.
+     안드로이드 크롬은 CloseWatcher로 뒤로가기를 받는다(누르지 않아도 동작). 없으면 방문 기록 막이로 대신. */
+  const HAS_CW = typeof window.CloseWatcher==="function";
+  const teOn = ()=>{ try{ return typeof TE!=="undefined" && TE.on; }catch(_){ return false; } };
+  let box=null, cw=null, armed=false, teArmed=false, skip=0;
+  function place(){ const v=window.visualViewport; if(!box || !v) return;
+    Object.assign(box.style,{left:v.offsetLeft+"px", top:v.offsetTop+"px", width:v.width+"px", height:v.height+"px", right:"auto", bottom:"auto"}); }
+  if(window.visualViewport){ visualViewport.addEventListener("resize", place); visualViewport.addEventListener("scroll", place); }
   function hide(){ if(box){ box.remove(); box=null; } }
-  function ask(){
-    if(box) return;
+  function show(bye){
+    hide();
     box=document.createElement("div"); box.className="gp-exit"; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true");
-    box.innerHTML='<div class="gp-exit-c"><b>그린프린팅 편집기를 종료할까요?</b><p>작업 내용은 이 기기에 그대로 남습니다.</p><div class="gp-exit-b"><button type="button" data-x="stay" class="pri">계속 작업</button><button type="button" data-x="quit">종료</button></div></div>';
+    box.innerHTML = bye
+      ? '<div class="gp-exit-c"><b>종료 준비가 됐어요</b><p><strong>뒤로가기(◁)</strong>를 한 번 누르면 닫힙니다.</p><div class="gp-exit-b"><button type="button" data-x="stay" class="pri">계속 작업</button></div></div>'
+      : '<div class="gp-exit-c"><b>그린프린팅 편집기를 종료할까요?</b><p>작업 내용은 이 기기에 그대로 남습니다.</p><div class="gp-exit-b"><button type="button" data-x="stay" class="pri">계속 작업</button><button type="button" data-x="quit">종료</button></div></div>';
     box.addEventListener("click", e=>{
       const b=e.target.closest("[data-x]");
-      if(!b){ if(e.target===box) hide(); return; }
-      if(b.dataset.x==="stay"){ hide(); return; }
-      window.__gpLeave=true; hide();
-      try{ if(armed){ armed=false; history.back(); } }catch(_){}
-      setTimeout(()=>{ try{ window.close(); }catch(_){} setTimeout(()=>{ window.__gpLeave="tap"; toast("뒤로가기를 한 번 더 누르면 종료됩니다."); },300); },250);
+      if(!b){ if(e.target===box && !bye) hide(); return; }
+      if(b.dataset.x==="stay"){ window.__gpLeave=false; hide(); guard(); return; }
+      quit();
     });
-    document.body.appendChild(box);
-    setTimeout(()=>{ try{ box&&box.querySelector(".pri").focus(); }catch(_){} },0);
+    document.body.appendChild(box); place();
+    setTimeout(()=>{ try{ box&&box.querySelector(".pri").focus({preventScroll:true}); }catch(_){} },0);
   }
-  addEventListener("popstate", ()=>{
-    if(skip>0){ skip--; return; }
-    if(window.__gpLeave) { armed=false; return; }
-    if(teArmed){ teArmed=false; if(typeof TE!=="undefined" && TE.on){ teClose._pop=true; try{ teClose(); }catch(_){} teClose._pop=false; } return; }
-    armed=false;
-    if(typeof TE!=="undefined" && TE.on){ teClose._pop=true; try{ teClose(); }catch(_){} teClose._pop=false; }
-    ask();
-  });
+  function ask(){ show(false); }
+  function quit(){
+    window.__gpLeave=true; hide(); unguard();
+    try{ window.close(); }catch(_){}
+    setTimeout(()=>{ if(window.__gpLeave) show(true); }, 400);   // 웹앱은 스스로 닫히지 못하는 기기가 많음 → 뒤로가기 한 번으로 닫히게 비워 둠
+  }
+  /* 뒤로가기 한 번 = 열린 것 하나 닫기 */
+  function onBack(){
+    if(window.__gpLeave) return false;
+    if(box){ hide(); return true; }
+    if(teOn()){ try{ teClose._pop=true; teClose(); }catch(_){} teClose._pop=false; return true; }
+    ask(); return true;
+  }
+  /* ---- CloseWatcher ---- */
+  function watch(){ if(!HAS_CW || cw || window.__gpLeave) return; try{ cw=new CloseWatcher(); cw.onclose=()=>{ cw=null; if(onBack()) watch(); }; }catch(_){ cw=null; } }
+  /* ---- 방문 기록 막이 (CloseWatcher 없는 브라우저) ---- */
+  function push(st){ try{ history.pushState(st,""); return true; }catch(_){ return false; } }
+  function arm(){ if(HAS_CW || window.__gpLeave) return;
+    if(!armed) armed=push({gpGuard:1});
+    if(armed && !teArmed && teOn()) teArmed=push({gpTE:1}); }
+  function guard(){ if(HAS_CW) watch(); else arm(); }
+  function unguard(){
+    if(cw){ const w=cw; cw=null; w.onclose=null; try{ w.destroy(); }catch(_){} }
+    if(armed){ armed=false; teArmed=false; skip++; try{ history.back(); }catch(_){ skip--; } }
+  }
+  ["pointerdown","touchstart","keydown"].forEach(t=>addEventListener(t, ()=>{ if(window.__gpLeave && !box) window.__gpLeave=false; guard(); }, {capture:true, passive:true}));
+  if(!HAS_CW){
+    try{
+      const o1=teOpen; teOpen=function(){ const r=o1.apply(this,arguments); try{ arm(); }catch(_){} return r; };
+      const o2=teClose; teClose=function(){ const was=teOn(); const r=o2.apply(this,arguments); if(was && teArmed && !teClose._pop){ teArmed=false; skip++; try{ history.back(); }catch(_){ skip--; } } return r; };
+      $("teDone").onclick=()=>teClose();
+    }catch(_){}
+    addEventListener("popstate", ()=>{
+      if(skip>0){ skip--; return; }
+      if(window.__gpLeave){ armed=false; return; }
+      if(teArmed){ teArmed=false; onBack(); return; }
+      armed=false; onBack(); armed=push({gpGuard:1});
+    });
+  }
+  guard();
   window.gpExitAsk=ask;
 })();
 </script>
