@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v124</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v125</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,6 +162,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .prmode .dcard{border-style:dashed}
 .prmode .dcard[aria-pressed="true"]{box-shadow:none;border-color:var(--line)}
 .bench>.stage.nosticky{position:relative!important}
+.bench>:not(.stage){scroll-margin-top:var(--stk,12px)}
 .prmulti{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12.5px;color:var(--muted,#5d6862);margin:-2px 0 6px}
 .prmulti>span{font-weight:600;color:var(--ink)}
 .fav{position:relative}.favlist.prmode .fav{cursor:pointer}.favlist.prmode .fav .bt{pointer-events:none;opacity:.45}
@@ -653,7 +654,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v124</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v125</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -1110,6 +1111,10 @@ const EMB_SYM_W=560, EMB_SYM_H=373;
 /* ---------- 상수 ---------- */
 const MM = 283.465;           // 1mm = 283.465 HWPUNIT
 const CM = 141;               // 셀 안쪽 여백 (0.5mm)
+/* v125: 받침에 따라 '으로/로' (ㄹ 받침은 '로') */
+/* v125: 파일 이름 날짜는 이 기기 시간(한국 시간) 기준 */
+function localYmd(d){ d=d||new Date(); const z=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; }
+function krRo(w){ const c=String(w||"").trim().slice(-1).charCodeAt(0)-0xAC00; if(!(c>=0 && c<11172)) return "로"; const j=c%28; return (j===0||j===8)?"로":"으로"; }
 const KINDS = {
   banner:{name:"현수막", div:7.5, presets:[[3000,600],[3500,600],[5500,900],[2000,600],[8000,900]]},
   stand: {name:"입간판", div:2,   presets:[[350,900],[570,1740],[210,297,"A4"],[257,364,"B4"],[297,420,"A3"],[364,515,"B3"]]},
@@ -1980,7 +1985,7 @@ function buildModel0(st){
 const INK = "#202529", SUBC = "#39433F", THIN = "#9BA8A1";
 const EX_DEFAULT = {body:"", action:"", note:"", date:"", dir:"right", cmpL1:"기존", cmpT1:"", cmpD1:"", cmpL2:"변경", cmpT2:"", cmpD2:"", big:"", bigSub:"", cols:"", contact:"", phone:""};
 const ARROWS = {none:"", left:"←", right:"→", up:"↑", down:"↓"};
-const AR_STYLES=[["block","기본 화살표"],["slim","얍실한 화살표"],["line","선 화살표"],["round","둥근 화살표"],["notch","제비꼬리 화살표"],["outline","테두리 화살표"],["double","양쪽 화살표"],["tri","삼각형 ▶"],["chev","꺾쇠 ›"],["dchev","겹꺾쇠 »"]];
+const AR_STYLES=[["block","기본 화살표"],["slim","얇은 화살표"],["line","선 화살표"],["round","둥근 화살표"],["notch","제비꼬리 화살표"],["outline","테두리 화살표"],["double","양쪽 화살표"],["tri","삼각형 ▶"],["chev","꺾쇠 ›"],["dchev","겹꺾쇠 »"]];
 const AR_TH0={block:44,slim:16,line:14,round:44,notch:44,outline:44,double:40,tri:44,chev:30,dchev:26};
 const arStyleName=st=>(AR_STYLES.find(a=>a[0]===st)||AR_STYLES[0])[1];
 function arTh(a){ return +(a&&a.th)||AR_TH0[(a&&a.style)||"block"]||44; }
@@ -3777,7 +3782,7 @@ function kindSwitch(k){ if(!KINDS[k]) return; const from=KIND_GRP(S.kind), to=KI
   if(sv){ kindLoad(sv); }
   else { const keep={}; KIND_CARRY.concat(KIND_STYLE).forEach(x=>keep[x]=JSON.parse(JSON.stringify(S[x]??null))); kindLoad({...JSON.parse(JSON.stringify(S_DEF0)), ...keep, isExample:S.isExample});
     S.kind=k; [S.w,S.h]=KINDS[k].presets[0]; S.paper=false; S.design=designFor(k,S.design); }
-  kindAfter(); toast(`${KINDS[k].name}로 바꿨습니다. ${KINDS[from==="banner"?"banner":"stand"].name} 설정은 따로 그대로 남아 있습니다.`); }
+  kindAfter(); toast(`${KINDS[k].name}${krRo(KINDS[k].name)} 바꿨습니다. ${KINDS[from==="banner"?"banner":"stand"].name} 설정은 따로 그대로 남아 있습니다.`); }
 /* 다른 쪽(현수막↔입간판) 문구·엠블럼·글자 색을 가져오기 */
 function kindImport(){ const other = KIND_GRP(S.kind)==="banner" ? "stand" : "banner", sv=S.slots&&S.slots[other];
   if(!sv){ toast(`아직 만든 ${other==="banner"?"현수막":"입간판"} 시안이 없습니다.`); return; }
@@ -4591,7 +4596,7 @@ function qeBanner(k){ if(!bnTunable(k)) return false; const el=TXT_EL(k), cv=$("
 
 /* --- 엠블럼 넣기·빼기 (현수막·입간판) --- */
 let EM_NEXT_SIDE=null, EM_LAST_DEL=null;
-function bnEmDel(E){ const i=S.emblems.indexOf(E); if(i<0) return; EM_LAST_DEL={e:E, i}; S.emblems.splice(i,1); PVSEL.em=null; bnSelHint(); renderEmblems(); changed(); toast(`${E.arrow?"화살표":"엠블럼"}을 뺐습니다. 시안 빈 곳을 우클릭하면 되살릴 수 있습니다.`); }
+function bnEmDel(E){ const i=S.emblems.indexOf(E); if(i<0) return; EM_LAST_DEL={e:E, i}; S.emblems.splice(i,1); PVSEL.em=null; bnSelHint(); renderEmblems(); changed(); toast(`${E.arrow?"화살표를":"엠블럼을"} 뺐습니다. 시안 빈 곳을 우클릭하면 되살릴 수 있습니다.`); }
 function bnEmUndo(){ if(!EM_LAST_DEL) return; const {e,i}=EM_LAST_DEL; EM_LAST_DEL=null; S.emblems.splice(Math.min(i,S.emblems.length),0,e); renderEmblems(); changed(); }
 function arIcon(st, color){ const k=st+color; return AR_ICON[k]||(AR_ICON[k]=arrowPng("right",color,null,st).src); }
 function arrowPng(dir, color, th, style){ style=AR_STYLES.some(a=>a[0]===style)?style:"block"; th=Math.max(6,Math.min(90,+th||AR_TH0[style]));
@@ -4612,9 +4617,14 @@ function arrowPng(dir, color, th, style){ style=AR_STYLES.some(a=>a[0]===style)?
   return {src:c.toDataURL("image/png"), pw:c.width, ph:c.height}; }
 function npHolderSync(){ let hit=false; document.querySelectorAll("#npHolders .nph[data-w]").forEach(b=>{ const on=+b.dataset.w===+NP.w && +b.dataset.h===+NP.h; if(on) hit=true; b.setAttribute("aria-pressed", String(on)); }); const cb=$("npCustom"); if(cb) cb.setAttribute("aria-pressed", String(!hit)); }
 function bnArColor(){ return (S.arrow&&S.arrow.color) || (DESIGNS[S.design]&&DESIGNS[S.design].a) || "#224970"; }
-function bnEmFree(E, on){ if(on){ const r=bnEmRects().find(r=>r.e===E), m=render.m; E.free = r&&m ? {x:(r.x-m.m+r.w/2)/m.tw, y:(r.y-m.m+r.h/2)/m.th} : {x:.5,y:.5};
+function bnEmFree(E, on){ if(on){
+    /* v125: 칸에 넣기 전 자유 배치 크기가 있으면 그대로, 입간판 화살표 등은 원래 크기(100%)로 빈 자리에 */
+    const fh=E.freeHold; delete E.freeHold;
+    if(fh || bnFree()){ E.free={x:.5, y:.5}; E.scale=fh?fh.scale:100; E.stretch=fh?fh.stretch:100;
+      renderEmblems(); changed(); bnFreeSpot(E); setTimeout(bnFloat,0); toast("자유 배치로 돌렸습니다. 원래 크기로 빈 자리에 놓았습니다. 끌어서 옮길 수 있습니다."); return; }
+    const r=bnEmRects().find(r=>r.e===E), m=render.m; E.free = r&&m ? {x:(r.x-m.m+r.w/2)/m.tw, y:(r.y-m.m+r.h/2)/m.th} : {x:.5,y:.5};
     const B=Math.min(m.tw,m.th)*0.2; if(r) { E.scale=Math.max(10,Math.min(400,Math.round(r.h/B*100))); E.stretch=Math.round(r.w/(r.h*E.pw/E.ph)*100); } toast("이제 칸에 묶이지 않고 아무 곳에나 끌어 놓을 수 있습니다. 글자 칸은 그만큼 넓어집니다."); }
-  else { delete E.free; if(E.hold){ E.scale=E.hold.scale; E.stretch=E.hold.stretch; delete E.hold; } else { E.scale=85; E.stretch=100; } } renderEmblems(); changed(); setTimeout(bnFloat,0); }
+  else { if(E.free) E.freeHold={scale:+E.scale||100, stretch:+E.stretch||100}; delete E.free; if(E.hold){ E.scale=E.hold.scale; E.stretch=E.hold.stretch; delete E.hold; } else { E.scale=85; E.stretch=100; } } renderEmblems(); changed(); setTimeout(bnFloat,0); }
 function bnPtOf(px,py){ const m=render.m; if(!m || py==null) return null; const cl=v=>Math.max(0.02,Math.min(0.98,v)); return {x:cl((px/render.sc-m.m)/m.tw), y:cl((py/render.sc-m.m)/m.th)}; }
 /* v113: 입간판처럼 자유 배치일 때 글자·엠블럼과 겹치지 않는 빈 자리(아래쪽부터)로 */
 function bnFreeSpot(E){ if(!bnFree() || !E || !E.free) return false; try{ cancelAnimationFrame(raf); render(); }catch(_){}
@@ -4623,11 +4633,13 @@ function bnFreeSpot(E){ if(!bnFree() || !E || !E.free) return false; try{ cancel
   for(const g of glRuns()){ const w=g.offs[g.offs.length-1]||0; boxes.push({x0:g.x0/k, x1:(g.x0+w)/k, y0:(g.y-g.h/2)/k, y1:(g.y+g.h/2)/k}); }
   for(const o of bnEmRects()) if(o.e!==E) boxes.push({x0:o.x, x1:o.x+o.w, y0:o.y, y1:o.y+o.h});
   for(const c of m.cells) if(c.key==="arrow") boxes.push({x0:c.x+m.m, x1:c.x+m.m+c.w, y0:c.y+m.m, y1:c.y+m.m+c.h});
-  const f0=E.free, cx0=r.x+r.w/2, cy0=r.y+r.h/2, pad=Math.min(r.w,r.h)*0.12;
-  const hit=(cx,cy)=>boxes.some(b=>cx-r.w/2-pad<b.x1 && cx+r.w/2+pad>b.x0 && cy-r.h/2-pad<b.y1 && cy+r.h/2+pad>b.y0);
-  const inside=(cx,cy)=>cx-r.w/2>=m.m && cx+r.w/2<=m.m+m.tw && cy-r.h/2>=m.m && cy+r.h/2<=m.m+m.th;
-  for(let fy=0.92; fy>=0.06; fy-=0.02) for(const fx of [0.5,0.35,0.65,0.2,0.8]){ const cx=cx0+(fx-f0.x)*m.tw, cy=cy0+(fy-f0.y)*m.th;
-    if(inside(cx,cy) && !hit(cx,cy)){ E.free={x:fx, y:Math.round(fy*1000)/1000}; changed(); return true; } }
+  /* v125: 더 촘촘히 찾고(0.5% 간격), 자리가 없으면 크기를 줄여 가며 빈 자리를 찾음 — 방향 안내형처럼 꽉 찬 시안에서 제목 위에 겹치지 않게 */
+  const f0=E.free, cx0=r.x+r.w/2, cy0=r.y+r.h/2, sc0=E.scale||100;
+  for(const q of [1, 0.8, 0.65, 0.5]){ const w=r.w*q, h=r.h*q, pad=Math.min(w,h)*0.12;
+    const hit=(cx,cy)=>boxes.some(b=>cx-w/2-pad<b.x1 && cx+w/2+pad>b.x0 && cy-h/2-pad<b.y1 && cy+h/2+pad>b.y0);
+    const inside=(cx,cy)=>cx-w/2>=m.m && cx+w/2<=m.m+m.tw && cy-h/2>=m.m && cy+h/2<=m.m+m.th;
+    for(let i=0; i<=172; i++){ const fy=0.92-i*0.005; for(const fx of [0.5,0.35,0.65,0.2,0.8,0.12,0.88]){ const cx=cx0+(fx-f0.x)*m.tw, cy=cy0+(fy-f0.y)*m.th;
+      if(inside(cx,cy) && !hit(cx,cy)){ E.free={x:fx, y:Math.round(fy*1000)/1000}; if(q<1) E.scale=Math.max(20,Math.round(sc0*q)); changed(); return true; } } } }
   return false; }
 function bnArAdd(side, dir, pt, style){ style=style||AR_LAST; AR_LAST=style; const col=bnArColor(), a=arrowPng(dir,col,null,style); EM_NEXT_SIDE=side; addEmblem(`화살표 ${ARROWS[dir]}`, a.src, a.pw, a.ph, false);
   const E=S.emblems[S.emblems.length-1]; E.arrow={dir, color:col, style}; E.scale=90; if(pt){ E.free=pt; E.scale=100; } PVSEL.em=E; PVSEL.key=null; renderEmblems(); changed(); bnSelHint(); if(!(window.TE && TE.on)) setTimeout(()=>{ try{ $("pv").focus({preventScroll:true}); }catch(_){} },0); toast(window.TE && TE.on ? "화살표를 넣었습니다. 손가락으로 끌어서 옮기고, 아래에서 방향·모양·색·크기를 고르세요." : "화살표를 넣었습니다. 끌어서 옮기고, 위 도구막대 '모양 ▾'이나 우클릭으로 모양·방향·색을 바꿉니다."); }
@@ -5078,7 +5090,7 @@ $("favadd").onclick=()=>{
 $("favname").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("favadd").click(); } });
 $("favexport").onclick=()=>{
   const data={app:"banner-maker", version:1, favs, sizeNotes, npFavs:(typeof npFavs!=="undefined"?npFavs:[]), lbFavs:(typeof lbFavs!=="undefined"?lbFavs:[])};
-  offer(`그린프린팅_마이페이지_${new Date().toISOString().slice(0,10)}.json`, new TextEncoder().encode(JSON.stringify(data)));
+  offer(`그린프린팅_마이페이지_${localYmd()}.json`, new TextEncoder().encode(JSON.stringify(data)));
 };
 $("favimport").onclick=()=>$("favfile").click();
 $("favmove").onclick=()=>{ const p=$("movepanel"); p.hidden=!p.hidden; $("favmove").setAttribute("aria-expanded", String(!p.hidden)); };
@@ -6210,7 +6222,9 @@ for(const k of ["bn","np"]){
 }
 window.addEventListener("afterprint",()=>{ const a=$("printArea"); if(a) a.innerHTML=""; });
 /* 고정 미리보기가 화면보다 크면 고정을 풀어 아래 단추가 가려지지 않게 */
-(function(){ const fit=()=>document.querySelectorAll(".bench>.stage").forEach(st=>{ const bn=st.parentElement; if(!bn.clientHeight) return; st.classList.toggle("nosticky", st.offsetHeight > bn.clientHeight-110); });
+(function(){ const fit=()=>document.querySelectorAll(".bench>.stage").forEach(st=>{ const bn=st.parentElement; if(!bn.clientHeight) return; /* v125: 시안이 칸 높이의 60%를 넘으면 고정을 풀고(아래 마이페이지 등이 가려지지 않게), 고정일 때는 아래 칸으로 이동할 때 시안 높이만큼 띄움 */
+    const ns=st.offsetHeight > Math.min(bn.clientHeight-110, bn.clientHeight*0.6); st.classList.toggle("nosticky", ns);
+    bn.style.setProperty("--stk", (ns || getComputedStyle(st).position!=="sticky" ? 12 : st.offsetHeight+12)+"px"); });
   if(window.ResizeObserver){ const ro=new ResizeObserver(fit); document.querySelectorAll(".bench, .bench>.stage").forEach(el=>ro.observe(el)); } window.addEventListener("resize", fit); setTimeout(fit, 500); })();
 /* ===== 지금 시안·명패·라벨 PDF와 인쇄 ===== */
 var NP_PRINT=false, LB_PRINT=false;
@@ -6650,7 +6664,17 @@ function histMode(){ return !$("appNameplate").hidden ? "nameplate" : !$("appLab
 function histTake(m){ const H=HIST[m], src=HIST_SRC[m](), key=hKey(src, HIST_SKIP[m]);
   if(H.cur==null){ H.cur=hClone(src); H.key=key; return; }
   if(key===H.key) return; H.u.push({s:H.cur, key:H.key}); if(H.u.length>60) H.u.shift(); H.r.length=0; H.cur=hClone(src); H.key=key; histBtns(); }
-function histNote(m){ if(HIST_BUSY) return; clearTimeout(histNote["t"+m]); histNote["t"+m]=setTimeout(()=>{ try{ histTake(m); }catch(e){} }, 350); }
+/* v125: 글자를 치는 중에는 더 오래 기다리고(0.9초), 문구를 지운 '빈 칸' 중간 상태는 새 글자를 칠 때까지(또는 입력칸을 떠날 때까지) 기록하지 않음 */
+function histTyping(){ const a=document.activeElement; return !!(a && (a.tagName==="TEXTAREA" || a.isContentEditable || (a.tagName==="INPUT" && /^(text|search|)$/i.test(a.type||"")))); }
+function histNewEmpty(a, b){ if(typeof a==="string") return typeof b==="string" ? (!!a.trim() && !b.trim()) : false;
+  if(Array.isArray(a)) return Array.isArray(b) && a.some((x,i)=>histNewEmpty(x, b[i]));
+  if(a && typeof a==="object") return !!b && typeof b==="object" && Object.keys(a).some(k=>histNewEmpty(a[k], b[k]));
+  return false; }
+function histNote(m){ if(HIST_BUSY) return; clearTimeout(histNote["t"+m]); const typing=histTyping();
+  histNote["t"+m]=setTimeout(()=>{ try{ const H=HIST[m];
+    if(histTyping() && H.cur!=null && histNewEmpty(H.cur, HIST_SRC[m]())){ histNote["t"+m]=setTimeout(()=>histNote(m), 600); return; }
+    histNote["t"+m]=null; histTake(m); }catch(e){} }, typing ? 900 : 350); }
+document.addEventListener("focusout",e=>{ const t=e.target; if(t && (t.tagName==="TEXTAREA" || t.tagName==="INPUT" || t.isContentEditable)) setTimeout(()=>{ try{ const m=histMode(); if(histNote["t"+m]) histNote(m); }catch(_){} },0); }, true);
 function histFlush(m){ if(histNote["t"+m]){ clearTimeout(histNote["t"+m]); histNote["t"+m]=null; try{ histTake(m); }catch(e){} } }
 function histBtns(){ const m=histMode(), H=HIST[m], u=$("gpUndo"), r=$("gpRedo"); if(!u) return; u.disabled=!H.u.length; r.disabled=!H.r.length; }
 function histLoad(m, snap){ const wipe=(T,D)=>{ const keep={}; (HIST_SKIP[m]||[]).forEach(k=>keep[k]=T[k]); for(const k of Object.keys(T)) delete T[k]; Object.assign(T, hClone(D), keep); };
@@ -6710,7 +6734,7 @@ $("lbFavName").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDef
 function lbFavMerge(arr){ const have=new Set(lbFavs.map(f=>String(f.id))); const add=(arr||[]).filter(f=>f&&f.state&&typeof f.state==="object"&&!have.has(String(f.id))).map(f=>({id:Number(f.id)||Date.now()+Math.random(), name:String(f.name||"가져온 라벨").slice(0,40), saved:Number(f.saved)||Date.now(), state:f.state}));
   if(add.length){ lbFavs=[...add,...lbFavs]; if(!npSaveList(LBFAV_KEY,lbFavs)){ lbFavs=lbFavs.slice(add.length); return -1; } lbRenderFavs(); } return add.length; }
 $("lbFavExp").onclick=()=>{ if(!lbFavs.length){ toast("내보낼 라벨이 없습니다. 먼저 저장해 주세요."); return; }
-  offer(`그린프린팅_라벨목록_${new Date().toISOString().slice(0,10)}.json`, new TextEncoder().encode(JSON.stringify({app:"banner-maker", version:1, lbFavs}))); };
+  offer(`그린프린팅_라벨목록_${localYmd()}.json`, new TextEncoder().encode(JSON.stringify({app:"banner-maker", version:1, lbFavs}))); };
 $("lbFavImp").onclick=()=>$("lbFavFile").click();
 $("lbFavFile").onchange=e=>{ const file=e.target.files[0]; e.target.value=""; if(!file) return; const rd=new FileReader();
   rd.onload=()=>{ try{ const o=JSON.parse(rd.result); const n=lbFavMerge(o&&o.lbFavs); toast(n<0?"저장 공간이 부족해 가져오지 못했습니다.":n?`라벨 ${n}개를 가져왔습니다.`:(o&&Array.isArray(o.lbFavs))?"이미 모두 들어 있는 라벨입니다.":"라벨 목록 파일이 아닙니다. 이 편집기에서 내보낸 .json 파일을 골라 주세요."); }catch(err){ toast("파일을 읽지 못했습니다."); } };
