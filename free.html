@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>그린프린팅 편집기 (무료) v121</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>그린프린팅 편집기 (무료) v122</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -652,7 +652,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v121</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v122</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -7532,5 +7532,13 @@ function teMove(){}
   guard();
   window.gpExitAsk=ask;
 })();
+
+/* v122: 휴대폰에서 화면 전체가 손가락 두 개로 확대되면 위에 고정한 시안이 잘려 보임 → 앱 화면은 확대 안 되게 (확대는 '크게 고치기'에서) */
+(function(){ try{
+  if(window.top!==window || !matchMedia("(pointer:coarse)").matches) return;
+  let m=document.querySelector('meta[name="viewport"]');
+  if(!m){ m=document.createElement("meta"); m.name="viewport"; m.content="width=device-width,initial-scale=1,viewport-fit=cover"; document.head.appendChild(m); }
+  if(!/user-scalable/.test(m.content)) m.content=m.content.replace(/,?\s*maximum-scale=[^,]*/,"")+",maximum-scale=1,user-scalable=no";
+}catch(_){} })();
 </script>
 </body></html>
