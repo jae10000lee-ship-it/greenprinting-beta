@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v122</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v123</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -652,7 +652,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v122</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v123</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -4068,9 +4068,9 @@ function bnFloat(){ const f=$("pvFloat"), cv=$("pv"), m=render.m; if(!f) return;
       if(!!drag.fine!==e.shiftKey){ drag.fine=e.shiftKey; const s=bnSizeOf(drag.k); drag.s0=s.v; drag.p=p; return; }
       const f=Math.max(0.2, 1+(dx+dy)/2/drag.bh*(drag.fine?0.2:1)); BN_QUIET.msg="";
       if(drag.fix) bnSizeSet(drag.k, drag.s0*f, true); else if(drag.fine) bnSizeExact(drag.k, drag.s0*f); else bnSizeSet(drag.k, drag.s0*f, false); return; }
-    if(drag.em){ const E=drag.em;
-      if(E.e.free){ const e=E.e;
-        if(E.handle){ if(!!drag.fine!==e.shiftKey){ drag.fine=e.shiftKey; drag.sc0=e.scale||85; drag.p=p; return; } bnEmScale(e, drag.sc0*(1+(dx+dy)/2/Math.max(20,E.h*render.sc)*(drag.fine?0.2:1))); return; }
+    if(drag.em){ const E=drag.em, ev=e;
+      if(E.e.free){ const e=E.e;   /* v123: 여기 e는 엠블럼 — Shift는 ev(이벤트)에서 읽어야 모서리 비례 크기 조절이 됨 */
+        if(E.handle){ if(!!drag.fine!==!!ev.shiftKey){ drag.fine=!!ev.shiftKey; drag.sc0=e.scale||85; drag.p=p; return; } bnEmScale(e, drag.sc0*(1+(dx+dy)/2/Math.max(20,E.h*render.sc)*(drag.fine?0.2:1))); return; }
         if(E.edge==="e"||E.edge==="w"){ const d=(E.edge==="e"?dx:-dx)/render.sc; e.stretch=emStClamp(E.st0*Math.max(E.w*0.2,E.w+d)/E.w); renderEmblems(); changed(); return; }
         if(E.edge){ const d=(E.edge==="s"?dy:-dy)/render.sc, nh=Math.max(E.h*0.15,E.h+d); e.scale=Math.max(10,Math.min(400,Math.round(E.sc0*nh/E.h))); e.stretch=emStClamp(E.st0*E.sc0/e.scale); renderEmblems(); changed(); return; }
         if(Math.abs(dx)<2 && Math.abs(dy)<2) return; const cl=v=>Math.max(0,Math.min(1,v));
