@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>그린프린팅 편집기 (무료) v119</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>그린프린팅 편집기 (무료) v120</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,6 +89,8 @@
   #lbStage .lbzoom{padding-right:118px;flex-wrap:wrap}#lbStage .lbzoom>span{display:none}
   .bench>.stage .actions{justify-content:flex-start;padding-right:150px}
   .bench>.stage .ruler{padding-right:150px;text-align:left}
+  /* v120: 엠블럼 크기 줄이 좁은 화면에서 옆으로 넘치지 않게 */
+  .em .row .size{min-width:0;max-width:100%;flex:1 1 100%;flex-wrap:wrap}.em .size input[type=range]{min-width:0;flex:1 1 120px}
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55}
@@ -650,7 +652,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v119</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v120</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -1090,7 +1092,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
   </div>
 </div>
 <div class="te" id="te" hidden role="dialog" aria-label="터치 편집"><div class="te-top"><button type="button" class="te-done" id="teDone">✓ 완료</button><button type="button" id="teUndo" aria-label="되돌리기" title="되돌리기">↶</button><button type="button" id="teRedo" aria-label="다시 하기" title="다시 하기">↷</button><span class="sp"></span><button type="button" id="teZout" aria-label="축소">−</button><button type="button" class="te-zv" id="teZv" title="화면에 맞추기">100%</button><button type="button" id="teZin" aria-label="확대">＋</button><button type="button" id="teDl" aria-label="한글 파일(HWPX) 저장" title="한글 파일(HWPX) 저장">⤓ 저장</button></div><div class="te-scroll" id="teScroll"><div class="te-host" id="teHost"></div></div><div class="te-sheet" id="teSheet"></div></div>
-<nav class="mtabbar" id="mtabbar" aria-label="편집 단계 (좁은 화면)"><button type="button" data-mt="text"><b>✏️</b>문구</button><button type="button" data-mt="size"><b>🎨</b>시안·크기</button><button type="button" data-mt="tune"><b>↕</b>다듬기</button><button type="button" data-mt="save"><b>💾</b>저장·공유</button></nav>
+<nav class="mtabbar" id="mtabbar" aria-label="편집 단계 (좁은 화면)"><button type="button" data-mt="size"><b>🎨</b>시안·크기</button><button type="button" data-mt="text"><b>✏️</b>문구</button><button type="button" data-mt="tune"><b>↕</b>다듬기</button><button type="button" data-mt="save"><b>💾</b>저장·공유</button></nav>
 <div class="toast" id="toast" hidden></div>
 <div class="fontwarn" id="fontWarn" role="status" hidden><span>이 PC에서 웹 글꼴을 불러오지 못해(내부망·오프라인) 미리보기가 <b>대체 글꼴</b>로 보입니다. 글자 폭이 조금 달라 보일 수 있습니다. <b>HWPX는 한글에 깔린 글꼴로 열리므로 결과물에는 영향이 없습니다.</b></span><button type="button" id="fontWarnX" aria-label="안내 닫기">✕</button></div>
 
