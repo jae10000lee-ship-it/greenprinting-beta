@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>그린프린팅 편집기 (무료) v123</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body><title>그린프린팅 편집기 (무료) v124</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -595,6 +595,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 .te-symt{display:flex;gap:4px;overflow-x:auto;padding:4px 0;scrollbar-width:none}
 .te-symt button{flex-shrink:0;font:inherit;font-size:13px;min-height:34px;padding:0 10px;border-radius:17px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
 .te-symt button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.te-fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}.te-fonts button{min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.te-fonts button[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
 .te-symg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:4px}
 .te-symg button{min-width:0;height:42px;font-size:20px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);padding:0}
 .te-note{font-size:12.5px;color:var(--muted);line-height:1.4;flex:1;min-width:150px}
@@ -652,7 +653,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v123</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v124</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -7190,10 +7191,17 @@ function teIlStartAt(cx, cy){ const ad=teAd(); if(!ad.edit) return false; let ok
 function teIlSheet(){ const nm=IL.ad.name||"글자", F=IL.ad.fmt, P=TE.ilPanel, pr=(a,t,on)=>`<button type="button" data-te="${a}" aria-pressed="${!!on}">${t}</button>`;
   let h=`<div class="te-h"><b>✏️ ${esc(nm)} 고치는 중</b><span class="sp"></span>${teBtn("il:end","✓ 다 고침","pri")}</div><p class="te-tip" id="teIlTip"></p>`;
   h+=`<div class="te-ilbar">`+teBtn("il:L","◀","","커서 왼쪽")+teBtn("il:R","▶","","커서 오른쪽")+teBtn("il:all","전체 고르기")+pr("il:p:sym","※ 기호",P==="sym")
-    +(F ? pr("il:p:col","🎨 글자 색",P==="col")+pr("il:bold","<b>가</b> 굵게")+pr("il:under","<u>가</u> 밑줄")+teBtn("il:pct:-10","작게")+teBtn("il:pct:10","크게")+teBtn("il:gap","가 나 띄우기")+teBtn("il:clear","모양 지우기") : "")+`</div>`;
+    +(F ? pr("il:p:font","가 글꼴",P==="font")+pr("il:p:col","🎨 글자 색",P==="col")+pr("il:bold","<b>가</b> 굵게")+pr("il:under","<u>가</u> 밑줄")+teBtn("il:pct:-10","작게")+teBtn("il:pct:10","크게")+teBtn("il:gap","가 나 띄우기")+teBtn("il:clear","모양 지우기") : "")+`</div>`;
   if(P==="sym") h+=teSymPanel();
   if(P==="col") h+=tePal("ilcol:");
+  if(P==="font" && F) h+=teFontPanel();
   return h; }
+/* v124: 고른 글자 글꼴 바꾸기 (글꼴마다 그 모양으로 보여 줌) */
+function teFontPanel(){ let cur="", base=""; try{ const F=IL.ad.fmt, t=ilSelText(); base=(F.base()||{}).font||""; if(t){ cur=(F.eff(t,ilSelN())||{}).font||""; } }catch(_){}
+  const b=(v,lab,fam)=>`<button type="button" data-te="ilfont:${esc(v)}" aria-pressed="${cur===v}" style="font:${esc(fam)}">${esc(lab)}</button>`;
+  return `<p class="te-note">글자를 고르지 않으면 이 줄 전체에 적용돼요. 한글(HWPX)에도 이 글꼴로 저장됩니다.</p><div class="te-fonts">`
+    + b("", `원래 글꼴 (${base||"시안"})`, fontCss(base||"맑은 고딕",15))
+    + FONTS.map(f=>b(f, f, fontCss(f,16))).join("") + `</div>`; }
 function teSymPanel(){ const rc=symRecent(), sets=rc.length?[["최근 쓴",rc.join(" ")], ...SYM_SETS]:SYM_SETS; if(TE.symTab>=sets.length) TE.symTab=0;
   return `<div class="te-symt">${sets.map((x,i)=>`<button type="button" data-te="symt:${i}" aria-pressed="${i===TE.symTab}">${x[0]}</button>`).join("")}</div>`
     + `<div class="te-symg">${[...new Set(sets[TE.symTab][1].split(" ").filter(Boolean))].map(c=>`<button type="button" data-te="sym:${esc(c)}" aria-label="${esc(c)} 넣기">${esc(c)}</button>`).join("")}</div>`; }
@@ -7209,6 +7217,7 @@ function teIlAct(a){ if(!teIlNow()) return false; const ta=IL.ta;
   if(a.startsWith("il:p:")){ const q=a.slice(5); TE.ilPanel = TE.ilPanel===q ? null : q; teSync(true); ta.focus({preventScroll:true}); return true; }
   if(a.startsWith("symt:")){ TE.symTab=+a.slice(5); teSync(true); ta.focus({preventScroll:true}); return true; }
   if(a.startsWith("sym:")){ symInsert(a.slice(4)); teSync(true); setTimeout(teCaretView,80); return true; }
+  if(a.startsWith("ilfont:")){ const f=a.slice(7); if(ta.selectionStart===ta.selectionEnd){ ta.focus({preventScroll:true}); ilSel(0, ta.value.length); } ilFmtApply("font", f); teSync(true); return true; }
   if(a.startsWith("ilcol:")){ const c=a.slice(6); teRecent(c); ilFmtApply("color", c); return true; }
   if(a==="il:bold"||a==="il:under"||a==="il:clear"){ ilFmtApply(a.slice(3)); return true; }
   if(a==="il:gap"){ ilGap(); return true; }
@@ -7372,10 +7381,12 @@ const TE_AD={
       if(LBSEL && LB.rows[LBSEL.ri]){ const r=LB.rows[LBSEL.ri];
         return `<div class="te-h"><b>${LBSEL.gi+1}번 칸</b> <span style="font-size:12px;color:var(--muted)">(${LBSEL.ri+1}번 줄 내용)</span><span class="sp"></span>${teBtn("desel","선택 해제")}</div>`
           + ["l1","l2","l3","l4"].map((k,i)=>`<div class="te-f"><span>${LB_ORD[i]}</span><input type="text" data-lbf="${k}" aria-label="${LB_ORD[i]}"></div>`).join("")
-          + teRow("매수", teBtn("n:-1","−")+`<b id="teLbN">${lbN(r)}</b>장`+teBtn("n:1","＋")); }
+          + teRow("매수", teBtn("n:-1","−")+`<b id="teLbN">${lbN(r)}</b>장`+teBtn("n:1","＋"))
+          + `<div class="te-f"><span>글꼴</span><select data-lbfont="1" aria-label="이 칸 글꼴" style="flex:1;min-width:0;min-height:40px;font-size:15px"><option value="">문서 글꼴 (${LB.font||"맑은 고딕"})</option>${FONTS.map(f=>`<option value="${f}"${f===((r.st||{}).font||"")?" selected":""}>${f}</option>`).join("")}</select></div>`; }
       if(TE.lbSlot!=null) return `<div class="te-h">${nav}<span class="sp"></span></div><p class="te-tip">${TE.lbSlot+1}번 칸 · 비어 있거나 '사용함'으로 표시된 칸입니다.</p>` + teRow("", teBtn("used","사용함 표시 바꾸기")+teBtn("desel","닫기"));
       return `<div class="te-h">${nav}<span class="sp"></span></div><p class="te-tip">👆 라벨 칸을 <b>톡</b> 누르면 그 칸 내용을 고칠 수 있어요 · 두 손가락으로 확대</p>` + teRow("", teBtn("share","📤 공유")); },
-    after(){ document.querySelectorAll("#teSheet [data-lbf]").forEach(inp=>{ inp.oninput=()=>{ const r=LBSEL && LB.rows[LBSEL.ri]; if(!r) return; r[inp.dataset.lbf]=inp.value; LB.isExample=false; lbChanged(true); }; }); },
+    after(){ document.querySelectorAll("#teSheet [data-lbf]").forEach(inp=>{ inp.oninput=()=>{ const r=LBSEL && LB.rows[LBSEL.ri]; if(!r) return; r[inp.dataset.lbf]=inp.value; LB.isExample=false; lbChanged(true); }; });
+      const fs=document.querySelector("#teSheet [data-lbfont]"); if(fs) fs.onchange=()=>{ if(!LBSEL) return; const f=fs.value||null; lbStyle(st=>{ st.font=f; }); try{ loadFallbacks([f||LB.font||"맑은 고딕"], "가나다").then(lbRender); }catch(_){ } }; },
     vals(){ const r=LBSEL && LB.rows[LBSEL.ri]; if(!r) return; document.querySelectorAll("#teSheet [data-lbf]").forEach(inp=>{ if(document.activeElement!==inp) inp.value=r[inp.dataset.lbf]||""; }); const n=$("teLbN"); if(n) n.textContent=lbN(r); },
     act(a){ if(a==="desel") return this.clear();
       if(a.startsWith("pg:")){ const b=$(+a.slice(3)>0?"lbNext":"lbPrev"); if(b && !b.disabled) b.click(); LBSEL=null; TE.lbSlot=null; teSync(true); return; }
