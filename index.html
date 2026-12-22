@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v125</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v126</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,6 +170,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .fav[data-pick]::before{content:attr(data-pick);position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#E8590C;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;z-index:2}
 .prflash{animation:prflash 1.4s ease 2}@keyframes prflash{50%{box-shadow:0 0 0 4px rgba(232,89,12,.45)}}
 .dcard[data-pick]{border:2px solid #E8590C!important;border-style:solid!important}
+.spBadge{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.spBadge input{width:3.2em;text-align:center;font-size:18px;font-weight:700}.spBadge .spPre{display:flex;flex-wrap:wrap;gap:4px}.spBadge .btn{padding:4px 8px;font-size:12.5px}.spMl{display:block;font-size:12.5px;font-weight:600;margin:6px 0 2px}
 .dcard[data-pick]::before{content:attr(data-pick);position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#E8590C;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;z-index:2}
 #printArea{display:none}
 @media print{
@@ -654,7 +655,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v125</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v126</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -718,7 +719,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
       <section class="step" data-mt="size" aria-labelledby="h2">
         <h2 id="h2"><span class="n">2</span>시안 선택<span class="aside">기본형은 흰 바탕 중심 · 디자인형은 배경 강조</span></h2>
-        <div class="tabs dtabs" role="tablist" aria-label="시안 종류" id="dtabs" style="margin:-4px 0 12px"><button type="button" role="tab" data-t="all">전체</button><button type="button" role="tab" data-t="basic">기본</button><button type="button" role="tab" data-t="design">디자인</button><button type="button" class="gpMore" id="gpMoreBtn" hidden>🔒 PRO에서 시안 더 보기</button></div>
+        <div class="tabs dtabs" role="tablist" aria-label="시안 종류" id="dtabs" style="margin:-4px 0 12px"><button type="button" role="tab" data-t="all">전체</button><button type="button" role="tab" data-t="basic">기본</button><button type="button" role="tab" data-t="design">디자인</button><button type="button" role="tab" data-t="special">스페셜</button><button type="button" class="gpMore" id="gpMoreBtn" hidden>🔒 PRO에서 시안 더 보기</button></div>
         <div class="prbar" id="prBar_bn"><button class="btn sm" type="button" id="prOn_bn" aria-pressed="false">🖨 여러 시안 A4로 뽑기</button><span class="prctl" id="prCtl_bn" hidden><span class="note" id="prCnt_bn"></span><button class="btn sm primary" type="button" id="prPv_bn">👁 미리보기</button><button class="btn sm" type="button" id="prPrint_bn">인쇄</button><button class="btn sm" type="button" id="prPdf_bn">PDF로 저장</button><button class="linkbtn" type="button" id="prAll_bn">모두</button><button class="linkbtn" type="button" id="prNone_bn">비우기</button></span></div>
         <div class="designs" id="designs"></div>
         <div class="ctl frctl" id="frCtl"><span class="ctlh">겉 테두리</span>
@@ -1224,7 +1225,7 @@ const DESIGNS = {
            bottom:{font:"HY헤드라인M",color:"#444444",ratio:85,align:"CENTER",sizeFrac:.62} } }
 };
 const designOf = k => DESIGNS[k] ? k : "classic";
-const EX_DEFAULT0 = {body:"", action:"", note:"", date:"", dir:"right", cmpL1:"기존", cmpT1:"", cmpD1:"", cmpL2:"변경", cmpT2:"", cmpD2:"", big:"", bigSub:"", cols:"", contact:"", phone:""};
+const EX_DEFAULT0 = {body:"", action:"", note:"", date:"", dir:"right", cmpL1:"기존", cmpT1:"", cmpD1:"", cmpL2:"변경", cmpT2:"", cmpD2:"", big:"", bigSub:"", cols:"", contact:"", phone:"", bL:"경", bR:"축", m1:"", m2:"", m3:""};
 Object.values(DESIGNS).forEach(d=>{ d.bg="#FFFFFF"; d.emblemFill="#FFFFFF"; });
 
 const EXAMPLE = {
@@ -1691,7 +1692,7 @@ function blockAlign(m, st){ const au=blockAuto(st), ba={...au, ...(st.blockAl||{
 /* ---------- 레이아웃 모델 (HWPUNIT) ---------- */
 var TUNE={k:"main"};
 const emKeyOf = c => c.emSide || "mid";
-function frameOf(st){ const f=st.frame||{}; const on = f.on!=null ? f.on : st.kind==="banner"; if(!on) return null;
+function frameOf(st){ const f=st.frame||{}; const on = f.on!=null ? f.on : (st.kind==="banner" && !(DESIGNS[st.design] && DESIGNS[st.design].special)); if(!on) return null;
   return {type:f.type||"SOLID", w:nearestBW((+f.w||0.5)), color:f.color||"#000000"}; }
 /* 자유 배치(칸에 묶지 않은) 엠블럼·화살표: 판 전체 기준 가운데 위치(0~1) */
 function freeOf(st,m){ const B=Math.min(m.tw,m.th)*0.2;
@@ -1760,7 +1761,7 @@ function bSplitApply(m, st){
       const k=vKeep(c, c.y, c.h, vb.ctr+dy, vb.bh); if(k){ c.va="CENTER"; c.mt=k.mt; c.mb=k.mb; } c.mvY=dy; } }
   m.bSplit=N; return m;
 }
-function buildModel(st){ const m=buildModel0(st); if(Object.keys(st).some(k=>k[0]==="_")) return m; try{ bSplitApply(m, st); }catch(e){ console.warn("bSplit", e); } return m; }
+function buildModel(st){ if(st.design && DESIGNS[st.design] && DESIGNS[st.design].special && st.kind!=="banner") st={...st, design:"classic"}; /* 스페셜 시안은 현수막 전용 */ const m=buildModel0(st); if(Object.keys(st).some(k=>k[0]==="_")) return m; try{ bSplitApply(m, st); }catch(e){ console.warn("bSplit", e); } return m; }
 function buildModel0(st){
   if(!st._fr){ const m=buildModel({...st, emblems:emGhosts(st.emblems), _fr:true}); const ln=frameOf(st); if(ln && m.cells && m.cells.length){
       const x0=Math.min(...m.cells.map(c=>c.x)), y0=Math.min(...m.cells.map(c=>c.y)), x1=Math.max(...m.cells.map(c=>c.x+c.w)), y1=Math.max(...m.cells.map(c=>c.y+c.h));
@@ -1983,7 +1984,7 @@ function buildModel0(st){
 }
 /* ---------- 유형별 새 시안 12종 (격자 배치) ---------- */
 const INK = "#202529", SUBC = "#39433F", THIN = "#9BA8A1";
-const EX_DEFAULT = {body:"", action:"", note:"", date:"", dir:"right", cmpL1:"기존", cmpT1:"", cmpD1:"", cmpL2:"변경", cmpT2:"", cmpD2:"", big:"", bigSub:"", cols:"", contact:"", phone:""};
+const EX_DEFAULT = {body:"", action:"", note:"", date:"", dir:"right", cmpL1:"기존", cmpT1:"", cmpD1:"", cmpL2:"변경", cmpT2:"", cmpD2:"", big:"", bigSub:"", cols:"", contact:"", phone:"", bL:"경", bR:"축", m1:"", m2:"", m3:""};
 const ARROWS = {none:"", left:"←", right:"→", up:"↑", down:"↓"};
 const AR_STYLES=[["block","기본 화살표"],["slim","얇은 화살표"],["line","선 화살표"],["round","둥근 화살표"],["notch","제비꼬리 화살표"],["outline","테두리 화살표"],["double","양쪽 화살표"],["tri","삼각형 ▶"],["chev","꺾쇠 ›"],["dchev","겹꺾쇠 »"]];
 const AR_TH0={block:44,slim:16,line:14,round:44,notch:44,outline:44,double:40,tri:44,chev:30,dchev:26};
@@ -2368,11 +2369,11 @@ function buildLayoutModel(st){
     for(let i=rr[0];i<=rr[1];i++) for(let j=cr[0];j<=cr[1];j++) occ[i][j]=true;
     const r=rr[0], c=cr[0], rs=rr[1]-rr[0]+1, cs=cr[1]-cr[0]+1;
     cells.push({r,c,rs,cs,x:colX(c),y:rowY(r),w:colsW.slice(c,c+cs).reduce((a,b)=>a+b,0),h:rowsH.slice(r,r+rs).reduce((a,b)=>a+b,0),
-      fill:sc.fill||"#FFFFFF", spec:sc, si:spec.cells.indexOf(sc), va: sc.va || (sc.em&&sc.em.valign) || "CENTER", key: sc.t ? sc.t.k : sc.em ? "emblem" : "empty"});
+      fill:D.clear?(sc.fill||null):(sc.fill||"#FFFFFF"), spec:sc, si:spec.cells.indexOf(sc), va: sc.va || (sc.em&&sc.em.valign) || "CENTER", key: sc.t ? sc.t.k : sc.em ? "emblem" : "empty"});
   }
   // 빈 칸 채우기
   for(let i=0;i<rowsH.length;i++) for(let j=0;j<colsW.length;j++) if(!occ[i][j]){
-    occ[i][j]=true; cells.push({r:i,c:j,rs:1,cs:1,x:colX(j),y:rowY(i),w:colsW[j],h:rowsH[i],fill:"#FFFFFF",spec:{},va:"CENTER",key:"empty"});
+    occ[i][j]=true; cells.push({r:i,c:j,rs:1,cs:1,x:colX(j),y:rowY(i),w:colsW[j],h:rowsH[i],fill:D.clear?null:"#FFFFFF",spec:{},va:"CENTER",key:"empty"});
   }
 
   // 내용 채우기
@@ -2441,7 +2442,9 @@ function buildLayoutModel(st){
   if(spec._emCap && ems.some(x=>(+x.scale||85)>spec._emCap+4)) warnings.push({t:"info", m:`남는 자리가 없어 엠블럼은 약 ${spec._emCap}%까지만 커졌습니다(다른 줄은 그대로).`});
   if(spec._arCap && (+((st.arrow||{}).pct)||100) > spec._arCap+4) warnings.push({t:"info", m:`남는 자리가 없어 화살표 높이는 약 ${spec._arCap}%까지만 커졌습니다(다른 줄은 그대로). 더 크게 보이려면 화살표 '가로 길이'를 늘리거나 다른 줄 크기를 줄이세요.`});
   if(st.hl && String(st.hl).trim() && !String(st.main).includes(String(st.hl).trim())) warnings.push({t:"warn", m:"강조할 부분이 내용 안에 없습니다. 내용에 있는 글자를 그대로 적어 주세요."});
-  return {W,H,m,tw,th,portrait,rows:rowsH.map(h=>({h})),cols:colsW,cells,warnings,design:D,kind:K};
+  const MOD={W,H,m,tw,th,portrait,rows:rowsH.map(h=>({h})),cols:colsW,cells,warnings,design:D,kind:K};
+  if(D.deco) try{ MOD.deco=D.deco(e,MOD); }catch(err){ console.warn("deco",err); }
+  return MOD;
 }
 
 /* ---------- 디자인 시안 12종 ---------- */
@@ -3118,7 +3121,176 @@ for(const d of Object.values(CANVAS_DESIGNS)){
   d.bg="#FFFFFF"; d.emblemFill="#FFFFFF";
 }
 
-Object.assign(DESIGNS, NEW_DESIGNS, CANVAS_DESIGNS);
+/* ---------- 스페셜 시안 (v126) : 표창·축하용, 현수막 전용 ----------
+   글자는 지금처럼 표 칸(윗줄·제목·아랫줄)에, 사선 띠·리본·배지·메달은 글자 뒤에 깔리는 한글 도형(deco)으로 만듭니다. */
+const SP_C4=["#2B5DB8","#3FA34D","#F2C230","#E8792B"], SP_C3=["#1F6B4A","#7FBF4D","#2B5DB8","#8EC3E6"];
+const SP_GOLD="#D9A43A", SP_RED="#C8202F", SP_LEAF="#3E8A55";
+const spBox=(m,dk)=>{ const c=m.cells.find(c=>c.spec&&c.spec.dk===dk); return c?{x:c.x+m.m,y:c.y+m.m,w:c.w,h:c.h}:null; };
+const spU=m=>m.H/600;               // 600 = 시안을 그린 높이 단위
+function spBadge(out, b, ch, k){ ch=String(ch||"").trim(); if(!b||!ch) return;
+  const r=Math.min(b.w,b.h)/2*(k||0.85), cx=b.x+b.w/2, cy=b.y+b.h/2;
+  out.push({k:"ell",cx,cy,rx:r,ry:r,stroke:SP_GOLD,sw:r*0.076,fill:"#FFFFFF"},{k:"ell",cx,cy,rx:r*0.85,ry:r*0.85,stroke:SP_GOLD,sw:r*0.025});
+  const rr=r*0.8, L=r*0.186, Wd=r*0.076;
+  for(const side of [-1,1]) for(let i=0;i<7;i++){ const a=(side<0?115+i*16:65-i*16)*Math.PI/180, x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr, t=[-Math.sin(a),Math.cos(a)], n=[Math.cos(a),Math.sin(a)], q=L*0.32;
+    out.push({k:"poly",stroke:SP_LEAF,sw:r*0.042,pts:[[x+t[0]*L,y+t[1]*L],[x+t[0]*q+n[0]*Wd,y+t[1]*q+n[1]*Wd],[x-t[0]*q+n[0]*Wd,y-t[1]*q+n[1]*Wd],[x-t[0]*L,y-t[1]*L],[x-t[0]*q-n[0]*Wd,y-t[1]*q-n[1]*Wd],[x+t[0]*q-n[0]*Wd,y+t[1]*q-n[1]*Wd]]}); }
+  const sz=r*(ch.length>1?0.62:0.95)*(/[가-힣]/.test(ch)?1:0.92);
+  out.push({k:"text",x:cx-r,y:cy-sz*0.75,w:2*r,h:sz*1.5,text:ch,size:sz,color:SP_RED,font:"HY헤드라인M"}); }
+function spStripes(out, m, corner, cols){ const u=spU(m), W=m.W, H=m.H;
+  cols.forEach((c,i)=>{ const d=(70+i*62)*u, w=36*u, k=1.5; let p;
+    if(corner==="bl") p=[[0,H-d],[0,H-d-w],[(d+w)*k,H],[d*k,H]];
+    if(corner==="tr") p=[[W,d],[W,d+w],[W-(d+w)*k,0],[W-d*k,0]];
+    if(corner==="tl") p=[[0,d],[0,d+w],[(d+w)*k,0],[d*k,0]];
+    if(corner==="br") p=[[W,H-d],[W,H-d-w],[W-(d+w)*k,H],[W-d*k,H]];
+    out.push({k:"poly",fill:c,pts:p}); }); }
+function spCross(out, m, corner){ const u=spU(m), W=m.W, H=m.H;
+  SP_C4.forEach((c,i)=>{ const a=(40+i*70)*u, b=a+40*u; let p;
+    if(corner==="bl") p=[[0,a*2],[0,b*2],[b*1.6,H],[a*1.6,H]];
+    if(corner==="tr") p=[[W,H-a*2],[W,H-b*2],[W-b*1.6,0],[W-a*1.6,0]];
+    if(corner==="tl") p=[[0,H-a*2],[0,H-b*2],[b*1.6,0],[a*1.6,0]];
+    out.push({k:"poly",fill:c,pts:p}); }); }
+function spTri(out, m, corner, col){ const u=spU(m), W=m.W, H=m.H, a=360*u, b=140*u; let p;
+  if(corner==="tl") p=[[0,0],[a,0],[0,b]]; if(corner==="bl") p=[[0,H],[a,H],[0,H-b]]; if(corner==="br") p=[[W,H],[W-a,H],[W,H-b]];
+  out.push({k:"poly",stroke:col,sw:6*u,pts:p}); }
+function spWave(out, m, y0, cy, y1, y2, col, sw){ const u=spU(m), sx=m.W/3000, q=(p0,c,p1,n)=>[...Array(n+1)].map((_,i)=>{ const t=i/n; return [(1-t)**2*p0[0]+2*(1-t)*t*c[0]+t*t*p1[0], (1-t)**2*p0[1]+2*(1-t)*t*c[1]+t*t*p1[1]]; });
+  const P=(x,y)=>[x*sx,y*u], a=P(0,y0), c1=P(900,cy), b=P(1700,y1), c2=[2*b[0]-c1[0],2*b[1]-c1[1]], e=P(3000,y2);
+  const pts=[...q(a,c1,b,14), ...q(b,c2,e,14).slice(1)];
+  for(let i=0;i<pts.length-1;i++) out.push({k:"line",x1:pts[i][0],y1:pts[i][1],x2:pts[i+1][0],y2:pts[i+1][1],stroke:col,sw:sw*u}); }
+function spChecker(out, m, corners){ const u=spU(m), q=44*u, W=m.W, H=m.H;
+  for(const [x0,y0,dx,dy] of corners) for(let r=0;r<5;r++) for(let c=0;c<5-r;c++){ if((r+c)%2) continue;
+    out.push({k:"rect",x:x0+dx*c*q-(dx<0?q:0),y:y0+dy*r*q-(dy<0?q:0),w:q-6*u,h:q-6*u,fill:(r+c)%4?"#CFE3F5":"#9CC6EC"}); } }
+function spMedal(out, b, ring, num, tail){ if(!b) return; const r=Math.min(b.w*0.36,b.h*0.24), f=r/66, cx=b.x+b.w/2, cy=b.y+b.h*0.42;
+  const T=s=>[[cx+s*40*f,cy+30*f],[cx+s*8*f,cy+40*f],[cx+s*30*f,cy+130*f],[cx+s*48*f,cy+105*f],[cx+s*72*f,cy+115*f]];
+  out.push({k:"poly",fill:tail,pts:T(-1)},{k:"poly",fill:tail,pts:T(1)},{k:"ell",cx,cy,rx:r,ry:r,stroke:ring,sw:14*f,fill:"#FFFFFF"},
+    {k:"text",x:cx-r,y:cy-r*0.8,w:2*r,h:r*1.6,text:String(num),size:84*f,color:ring,font:"HY헤드라인M"}); }
+
+const SP_ST={
+  top:(e,c)=>({font:"HY헤드라인M", color:e.col("top"), ratio:95, align:"CENTER", sizeFrac:c||.8}),
+  main:e=>({font:"HY헤드라인M", color:e.col("main"), hl:e.hlColor, hlBold:e.hlBold, ratio:92, minRatio:50, align:"CENTER", sizeFrac:.92}),
+  bottom:e=>({font:"맑은 고딕", color:e.col("bottom"), ratio:100, align:"CENTER", sizeFrac:.72, bold:true})
+};
+/* 사선형 공통 배치: 모서리 띠 자리 · 배지 · 가운데 글 */
+function spDiagLayout(e){ const top=e.txt("top"), bot=oneLine(e), L=e.ems.some(x=>x.side!=="right"), Rr=e.ems.some(x=>x.side==="right");
+  const g={rows:[{id:"p1",f:11},{id:"K",f:top?15:0},{id:"g",f:3},{id:"T",f:37},{id:"B",f:bot?14:0},{id:"p2",f:12}],
+    cols:[{id:"s1",f:4},{id:"EL",f:L?8:0},{id:"bL",f:10},{id:"M",f:56},{id:"bR",f:10},{id:"ER",f:Rr?8:0},{id:"s2",f:4}], cells:[]};
+  if(top) g.cells.push({r:"K",c:"M",t:{k:"top",text:top,s:SP_ST.top(e)}});
+  g.cells.push({r:"T",c:"M",t:{k:"main",text:e.st.main,s:SP_ST.main(e)}});
+  if(bot) g.cells.push({r:"B",c:"M",t:{k:"bottom",text:bot,s:SP_ST.bottom(e)}});
+  g.cells.push({r:["K","B"],c:"bL",dk:"bL"},{r:["K","B"],c:"bR",dk:"bR"});
+  if(L) g.cells.push({r:["K","B"],c:"EL",em:{side:"left"}}); if(Rr) g.cells.push({r:["K","B"],c:"ER",em:{side:"right"}});
+  return g; }
+function spMedalLayout(e){ const top=e.txt("top"), L=e.ems.some(x=>x.side!=="right"), Rr=e.ems.some(x=>x.side==="right");
+  const g={rows:[{id:"p1",f:3},{id:"K",f:top?11:0},{id:"T",f:20},{id:"g",f:3},{id:"Lr",f:56},{id:"p2",f:5}],
+    cols:[{id:"EL",f:L?7:0},{id:"bL",f:9},{id:"g1",f:2},{id:"m1",f:6},{id:"n1",f:17},{id:"m2",f:6},{id:"n2",f:17},{id:"m3",f:6},{id:"n3",f:17},{id:"g2",f:2},{id:"bR",f:9},{id:"ER",f:Rr?7:0}], cells:[]};
+  if(top) g.cells.push({r:"K",c:["m1","n3"],t:{k:"top",text:top,s:SP_ST.top(e,.78)}});
+  g.cells.push({r:"T",c:["m1","n3"],t:{k:"main",text:e.st.main,s:SP_ST.main(e)}});
+  g.cells.push({r:"Lr",c:"bL",dk:"bL"},{r:"Lr",c:"bR",dk:"bR"});
+  [1,2,3].forEach(i=>{ g.cells.push({r:"Lr",c:"m"+i,dk:"m"+i}); const t=exs(e,"m"+i);
+    if(t) g.cells.push({r:"Lr",c:"n"+i,t:{k:"m"+i,text:t,s:{font:"맑은 고딕",color:INK,ratio:95,align:"LEFT",sizeFrac:.62,bold:true},group:"nm"}}); });
+  if(L) g.cells.push({r:["K","Lr"],c:"EL",em:{side:"left"}}); if(Rr) g.cells.push({r:["K","Lr"],c:"ER",em:{side:"right"}});
+  return g; }
+const spBadges=(out,e,m,k)=>{ spBadge(out, spBox(m,"bL"), exs(e,"bL"), k); spBadge(out, spBox(m,"bR"), exs(e,"bR"), k); };
+const SP_MEDALS=(out,m)=>{ spMedal(out,spBox(m,"m1"),"#D9A43A",1,"#D9534F"); spMedal(out,spBox(m,"m2"),"#9AA3AD",2,"#4F86C6"); spMedal(out,spBox(m,"m3"),"#C27A3A",3,"#4FA36B"); };
+const SP_SAMPLE_PRIZE={top:"서울특별시", main:"2026년 안전문화 우수기관 서울시장 표창", hl:"서울시장 표창", bottom:"서울특별시 노원구"};
+const SP_SAMPLE_B={top:"서울특별시 노원구", main:"2026년 안전신고 활성화 우수 자치구 선정", hl:"우수 자치구 선정", bottom:"구민 여러분의 참여에 감사드립니다"};
+const SP_SAMPLE_X={top:"서울특별시 노원구", main:"2026년 안전한국훈련 우수기관 국무총리 표창", hl:"국무총리 표창", bottom:"구민과 함께 만든 안전한 노원"};
+const SP_SAMPLE_M={top:"2026 노원구 안전체험 한마당 · 우리 동네 안전지도 공모전", main:"안전지도 공모전 수상을 진심으로 축하합니다!", hl:"축하", bottom:"",
+  ex:{m1:"상계1동 (통학로)\n공릉2동 (야간 귀갓길)\n중계본동 (어린이 안전)", m2:"하계1동 (공원)\n월계3동 (하천변)\n상계6·7동 (골목 CCTV)\n중계2·3동 (비상벨)", m3:"공릉1동 (횡단보도)\n상계3·4동 (침수 위험지)\n월계1동 (경사로 결빙)\n하계2동 (안심 귀갓길)"}};
+const spDesign=(o)=>({set:"special", special:true, clear:true, kinds:["banner"], fields:["badge"], ...o});
+const SPECIAL_DESIGNS = {
+  sp_ribbon: spDesign({ name:"리본 제목형", desc:"분홍 리본 제목 · 경축 배지 · 아래 가는 물결선", a:"#1E3F8F", labels:{top:"리본 속 글자"},
+    text:{top:{color:"#FFFFFF",font:"HY헤드라인M"}, main:{color:"#1B6F86",hl:"#1E3F8F",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}},
+    sample:{top:"재난안전 분야", main:"2026 재난관리평가 행정안전부장관 표창", hl:"행정안전부장관 표창", bottom:"서울특별시 노원구"},
+    layout(e){ const top=e.txt("top"), bot=oneLine(e), L=e.ems.some(x=>x.side!=="right"), Rr=e.ems.some(x=>x.side==="right");
+      const g={rows:[{id:"R",f:top?21:4},{id:"g",f:5},{id:"T",f:35},{id:"B",f:bot?14:0},{id:"p2",f:25}],
+        cols:[{id:"EL",f:L?12:3},{id:"bL",f:9.5},{id:"Ma",f:11},{id:"Mc",f:35},{id:"Mb",f:11},{id:"bR",f:9.5},{id:"ER",f:Rr?12:3}], cells:[]};
+      if(top) g.cells.push({r:"R",c:"Mc",t:{k:"top",text:top,s:SP_ST.top(e,.7)},dk:"rib"});
+      g.cells.push({r:"T",c:["Ma","Mb"],t:{k:"main",text:e.st.main,s:SP_ST.main(e)}});
+      if(bot) g.cells.push({r:"B",c:["Ma","Mb"],t:{k:"bottom",text:bot,s:SP_ST.bottom(e)}});
+      g.cells.push({r:["T","B"],c:"bL",dk:"bL"},{r:["T","B"],c:"bR",dk:"bR"});
+      if(L) g.cells.push({r:["R","B"],c:"EL",em:{side:"left"}}); if(Rr) g.cells.push({r:["R","B"],c:"ER",em:{side:"right"}});
+      return g; },
+    deco(e,m){ const out=[]; spWave(out,m,520,470,520,495,"#7FBF4D",5); spWave(out,m,548,500,548,525,"#F2C230",4);
+      const b=spBox(m,"rib"); if(b){ const n=b.h*0.36, x0=b.x, x1=b.x+b.w, y0=b.y+b.h*0.06, y1=b.y+b.h*0.94, ym=(y0+y1)/2, ew=b.h*0.55;
+        out.push({k:"poly",fill:"#F7B5C8",pts:[[x0,y0],[x1,y0],[x1-n,ym],[x1,y1],[x0,y1],[x0+n,ym]]},
+          {k:"poly",fill:"#EE8FAE",pts:[[x0,y0],[x0+n,ym],[x0,y1],[x0-ew,y1],[x0-ew+n*0.9,ym],[x0-ew,y0]]},
+          {k:"poly",fill:"#EE8FAE",pts:[[x1,y0],[x1-n,ym],[x1,y1],[x1+ew,y1],[x1+ew-n*0.9,ym],[x1+ew,y0]]}); }
+      spBadges(out,e,m); return out; } }),
+  sp_diag: spDesign({ name:"모서리 사선형", desc:"왼쪽 아래·오른쪽 위 4색 사선 띠 · 경축 배지", a:"#3A2C8C",
+    text:{top:{color:INK,font:"HY헤드라인M"}, main:{color:"#1E3F6E",hl:"#8A2C8A",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}}, sample:SP_SAMPLE_PRIZE,
+    layout:spDiagLayout, deco(e,m){ const o=[]; spStripes(o,m,"bl",SP_C4); spStripes(o,m,"tr",SP_C4); spBadges(o,e,m); return o; } }),
+  sp_diagB: spDesign({ name:"모서리 사선형 B", desc:"왼쪽 위·오른쪽 아래 초록·파랑 사선 띠 · 경축 배지", a:"#1F6B4A",
+    text:{top:{color:"#1F6B4A",font:"HY헤드라인M"}, main:{color:"#1E3F6E",hl:"#2B5DB8",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}}, sample:SP_SAMPLE_B,
+    layout:spDiagLayout, deco(e,m){ const o=[]; spStripes(o,m,"tl",SP_C3); spStripes(o,m,"br",SP_C3); spBadges(o,e,m); return o; } }),
+  sp_up: spDesign({ name:"위쪽 사선형", desc:"위쪽 두 모서리에만 4색 사선 띠 · 아래는 색 없음", a:"#3A2C8C",
+    text:{top:{color:INK,font:"HY헤드라인M"}, main:{color:"#1E3F6E",hl:"#8A2C8A",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}}, sample:SP_SAMPLE_PRIZE,
+    layout:spDiagLayout, deco(e,m){ const o=[]; spStripes(o,m,"tl",SP_C4); spStripes(o,m,"tr",SP_C4); spBadges(o,e,m); return o; } }),
+  sp_upB: spDesign({ name:"위쪽 사선형 B", desc:"위쪽 두 모서리에만 초록·파랑 사선 띠", a:"#1F6B4A",
+    text:{top:{color:"#1F6B4A",font:"HY헤드라인M"}, main:{color:"#1E3F6E",hl:"#2B5DB8",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}}, sample:SP_SAMPLE_B,
+    layout:spDiagLayout, deco(e,m){ const o=[]; spStripes(o,m,"tl",SP_C3); spStripes(o,m,"tr",SP_C3); spBadges(o,e,m); return o; } }),
+  sp_cross: spDesign({ name:"엇갈림 사선형", desc:"길게 엇갈리는 4색 띠 · 반대 모서리 가는 삼각선", a:"#3A2C8C",
+    text:{top:{color:INK,font:"HY헤드라인M"}, main:{color:"#1E3F6E",hl:"#8A2C8A",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}}, sample:SP_SAMPLE_X,
+    layout:spDiagLayout, deco(e,m){ const o=[]; spCross(o,m,"bl"); spCross(o,m,"tr"); spTri(o,m,"tl","#2B5DB8"); spTri(o,m,"br","#3FA34D"); spBadges(o,e,m); return o; } }),
+  sp_crossSym: spDesign({ name:"엇갈림 사선형 대칭", desc:"위쪽 두 모서리에 엇갈리는 띠 · 좌우 대칭", a:"#3A2C8C",
+    text:{top:{color:INK,font:"HY헤드라인M"}, main:{color:"#1E3F6E",hl:"#8A2C8A",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}}, sample:SP_SAMPLE_X,
+    layout:spDiagLayout, deco(e,m){ const o=[]; spCross(o,m,"tl"); spCross(o,m,"tr"); spTri(o,m,"bl","#2B5DB8"); spTri(o,m,"br","#3FA34D"); spBadges(o,e,m); return o; } }),
+  sp_medal: spDesign({ name:"메달 명단형", desc:"금·은·동 메달 옆에 수상 명단 · 경축 배지", a:"#1E5FBF", noBottom:true, fields:["badge","medal"], labels:{top:"행사 이름", main:"축하 문구"},
+    text:{top:{color:INK,font:"HY헤드라인M"}, main:{color:"#1E2A44",hl:"#1E5FBF",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}}, sample:SP_SAMPLE_M,
+    layout:spMedalLayout, deco(e,m){ const o=[], u=spU(m); spChecker(o,m,[[0,0,1,1],[m.W,m.H,-1,-1]]); SP_MEDALS(o,m); spBadges(o,e,m,.74); return o; } }),
+  sp_medalSym: spDesign({ name:"메달 명단형 대칭", desc:"메달 명단 · 위쪽 두 모서리 네모 무늬", a:"#1E5FBF", noBottom:true, fields:["badge","medal"], labels:{top:"행사 이름", main:"축하 문구"},
+    text:{top:{color:INK,font:"HY헤드라인M"}, main:{color:"#1E2A44",hl:"#1E5FBF",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}}, sample:SP_SAMPLE_M,
+    layout:spMedalLayout, deco(e,m){ const o=[]; spChecker(o,m,[[0,0,1,1],[m.W,0,-1,1]]); SP_MEDALS(o,m); spBadges(o,e,m,.74); return o; } })
+};
+for(const d of Object.values(SPECIAL_DESIGNS)){ d.bg="#FFFFFF"; d.emblemFill="#FFFFFF"; }
+/* 스페셜 시안을 고를 때: 예시 상태이거나 비어 있으면 그 시안의 예시 문구로 채움 */
+function spPick(){ const D=DESIGNS[S.design]; if(!D||!D.special||!D.sample) return;
+  S.ex={...EX_DEFAULT0, ...(S.ex||{})};
+  const empty=!String(S.main||"").trim();
+  if(S.isExample || empty){ const sm=D.sample; S.top=sm.top; S.main=sm.main; S.bottom=sm.bottom||""; S.marks={}; if(sm.hl){ S.hl=sm.hl; } S.isExample=true; }
+  if(D.fields.includes("medal") && !["m1","m2","m3"].some(k=>String(S.ex[k]||"").trim())) Object.assign(S.ex, D.sample.ex||{});
+}
+/* 미리보기(캔버스)에 장식 그리기 */
+function drawDeco(ctx, list, s){
+  for(const d of list||[]){ ctx.save(); ctx.lineJoin="round"; ctx.lineCap="round";
+    if(d.k==="poly"||d.k==="rect"||d.k==="ell"){ ctx.beginPath();
+      if(d.k==="poly"){ d.pts.forEach((p,i)=>i?ctx.lineTo(p[0]*s,p[1]*s):ctx.moveTo(p[0]*s,p[1]*s)); ctx.closePath(); }
+      else if(d.k==="rect") ctx.rect(d.x*s,d.y*s,d.w*s,d.h*s);
+      else ctx.ellipse(d.cx*s,d.cy*s,d.rx*s,d.ry*s,0,0,Math.PI*2);
+      if(d.fill){ ctx.fillStyle=d.fill; ctx.fill(); } if(d.stroke){ ctx.strokeStyle=d.stroke; ctx.lineWidth=Math.max(0.5,d.sw*s); ctx.stroke(); } }
+    else if(d.k==="line"){ ctx.beginPath(); ctx.moveTo(d.x1*s,d.y1*s); ctx.lineTo(d.x2*s,d.y2*s); ctx.strokeStyle=d.stroke; ctx.lineWidth=Math.max(0.5,d.sw*s); ctx.stroke(); }
+    else if(d.k==="text"){ ctx.font=cssFont({font:d.font,bold:!!d.bold}, d.size*s); ctx.fillStyle=d.color; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(d.text,(d.x+d.w/2)*s,(d.y+d.h/2+d.size*0.04)*s); }
+    ctx.restore(); }
+}
+/* 한글 파일에 장식 넣기: 글자 뒤(BEHIND_TEXT) 도형 */
+function decoXml(list, R, oidRef){
+  const ID='<hc:transMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:scaMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:rotMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/>';
+  const ls=(c,sw)=>c?`<hp:lineShape color="${c}" width="${Math.max(33,Math.round(sw))}" style="SOLID" endCap="ROUND" headStyle="NORMAL" tailStyle="NORMAL" headfill="1" tailfill="1" headSz="MEDIUM_MEDIUM" tailSz="MEDIUM_MEDIUM" outlineStyle="NORMAL" alpha="0"/>`
+    :`<hp:lineShape color="#000000" width="0" style="NONE" endCap="FLAT" headStyle="NORMAL" tailStyle="NORMAL" headfill="1" tailfill="1" headSz="MEDIUM_MEDIUM" tailSz="MEDIUM_MEDIUM" outlineStyle="NORMAL" alpha="0"/>`;
+  const fb=f=>f?`<hc:fillBrush><hc:winBrush faceColor="${f}" hatchColor="#000000" alpha="0"/></hc:fillBrush>`:"";
+  const SH='<hp:shadow type="NONE" color="#B2B2B2" offsetX="0" offsetY="0" alpha="0"/>';
+  let z=1; const R4=v=>Math.round(v);
+  const obj=(tag,extra,x,y,w,h,sty,geo,dt="")=>{ w=Math.max(1,R4(w)); h=Math.max(1,R4(h)); const id=oidRef.n++;
+    return `<hp:${tag} id="${id}" zOrder="${z++}" numberingType="PICTURE" textWrap="BEHIND_TEXT" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" href="" groupLevel="0" instid="${id+500000}"${extra}>`
+     +`<hp:offset x="0" y="0"/><hp:orgSz width="${w}" height="${h}"/><hp:curSz width="${w}" height="${h}"/><hp:flip horizontal="0" vertical="0"/><hp:rotationInfo angle="0" centerX="${R4(w/2)}" centerY="${R4(h/2)}" rotateimage="1"/><hp:renderingInfo>${ID}</hp:renderingInfo>`
+     +sty+dt+SH+geo
+     +`<hp:sz width="${w}" widthRelTo="ABSOLUTE" height="${h}" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="0" affectLSpacing="0" flowWithText="0" allowOverlap="1" holdAnchorAndSO="0" vertRelTo="PAPER" horzRelTo="PAPER" vertAlign="TOP" horzAlign="LEFT" vertOffset="${R4(y)}" horzOffset="${R4(x)}"/><hp:outMargin left="0" right="0" top="0" bottom="0"/></hp:${tag}>`; };
+  const out=[];
+  for(const d of list||[]){
+    if(d.k==="rect"){ const w=R4(d.w),h=R4(d.h); out.push(obj("rect",' ratio="0"',d.x,d.y,w,h,ls(d.stroke,d.sw)+fb(d.fill),`<hc:pt0 x="0" y="0"/><hc:pt1 x="${w}" y="0"/><hc:pt2 x="${w}" y="${h}"/><hc:pt3 x="0" y="${h}"/>`)); }
+    else if(d.k==="poly"){ const xs=d.pts.map(p=>p[0]), ys=d.pts.map(p=>p[1]), x0=Math.min(...xs), y0=Math.min(...ys), X=R4(x0), Y=R4(y0);
+      out.push(obj("polygon","",X,Y,Math.max(...xs)-x0,Math.max(...ys)-y0,ls(d.stroke,d.sw)+fb(d.fill),[...d.pts,d.pts[0]].map(p=>`<hc:pt x="${R4(p[0])-X}" y="${R4(p[1])-Y}"/>`).join(""))); }
+    else if(d.k==="ell"){ const w=R4(2*d.rx), h=R4(2*d.ry), cx=R4(w/2), cy=R4(h/2);
+      out.push(obj("ellipse",' intervalDirty="0" hasArcPr="0" arcType="NORMAL"',d.cx-d.rx,d.cy-d.ry,w,h,ls(d.stroke,d.sw)+fb(d.fill),`<hc:center x="${cx}" y="${cy}"/><hc:ax1 x="${w}" y="${cy}"/><hc:ax2 x="${cx}" y="0"/><hc:start1 x="0" y="0"/><hc:end1 x="0" y="0"/><hc:start2 x="0" y="0"/><hc:end2 x="0" y="0"/>`)); }
+    else if(d.k==="line"){ const x1=R4(d.x1),y1=R4(d.y1),x2=R4(d.x2),y2=R4(d.y2),x=Math.min(x1,x2),y=Math.min(y1,y2);
+      out.push(obj("line",' isReverseHV="0"',x,y,Math.abs(x2-x1),Math.abs(y2-y1),ls(d.stroke,d.sw),`<hc:startPt x="${x1-x}" y="${y1-y}"/><hc:endPt x="${x2-x}" y="${y2-y}"/>`)); }
+    else if(d.k==="text"){ const w=R4(d.w), h=R4(d.h), fi=Math.max(0,FONTS.indexOf(d.font));
+      const cp=R.char({size:Math.max(100,R4(d.size)),color:d.color,font:fi,ratio:100,spacing:0,bold:!!d.bold}), pp=R.para({align:"CENTER",ls:100,left:0});
+      const dt=`<hp:drawText lastWidth="${w}" name="" editable="0"><hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0"><hp:p id="0" paraPrIDRef="${pp}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="${cp}"><hp:t>${esc(d.text)}</hp:t></hp:run></hp:p></hp:subList><hp:textMargin left="0" right="0" top="0" bottom="0"/></hp:drawText>`;
+      out.push(obj("rect",' ratio="0"',d.x,d.y,w,h,ls(null),`<hc:pt0 x="0" y="0"/><hc:pt1 x="${w}" y="0"/><hc:pt2 x="${w}" y="${h}"/><hc:pt3 x="0" y="${h}"/>`,dt)); }
+  }
+  return {xml:out.join(""), n:z};
+}
+
+Object.assign(DESIGNS, NEW_DESIGNS, CANVAS_DESIGNS, SPECIAL_DESIGNS);
 const designFor = (kind, d) => { const D=DESIGNS[d]; if(D && (!D.kinds || D.kinds.includes(kind))) return d; return "classic"; };
 
 function nearestBW(mm){ let b=BORDER_W[0]; for(const v of BORDER_W) if(Math.abs(v-mm)<Math.abs(b-mm)) b=v; return b; }
@@ -3139,10 +3311,11 @@ function draw(model, canvas, cssW, cssH){
   const s = canvas.width/model.W;
   ctx.setTransform(1,0,0,1,0,0);
   ctx.fillStyle="#FFFFFF"; ctx.fillRect(0,0,canvas.width,canvas.height);
+  if(model.deco) drawDeco(ctx, model.deco, s);
   ctx.translate(model.m*s, model.m*s);
   const GL = canvas.id==="pv" ? (canvas._gl=[]) : null;
   for(const c of model.cells){
-    ctx.fillStyle=c.fill; ctx.fillRect(c.x*s, c.y*s, c.w*s+0.5, c.h*s+0.5);
+    if(c.fill){ ctx.fillStyle=c.fill; ctx.fillRect(c.x*s, c.y*s, c.w*s+0.5, c.h*s+0.5); }
   }
   for(const f of (model.free||[])){ const im=getImg(f.e); if(im.complete && im.naturalWidth) ctx.drawImage(im, f.x*s, f.y*s, f.w*s, f.h*s); }
   for(const c of model.cells){
@@ -3317,9 +3490,10 @@ function sectionXml(model, R, images){
   }
   const freePics = (model.free||[]).map((f,k)=>{ const img=images.get(f.e.src), ow=img.ow, oh=img.oh, w=f.w, h=f.h, id=oid++;
     return `<hp:pic id="${id}" zOrder="${50+k}" numberingType="NONE" textWrap="IN_FRONT_OF_TEXT" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" href="" groupLevel="0" instid="${id+500000}" reverse="0"><hp:offset x="0" y="0"/><hp:orgSz width="${ow}" height="${oh}"/><hp:curSz width="${w}" height="${h}"/><hp:flip horizontal="0" vertical="0"/><hp:rotationInfo angle="0" centerX="${Math.round(w/2)}" centerY="${Math.round(h/2)}" rotateimage="1"/><hp:renderingInfo><hc:transMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:scaMatrix e1="${(w/ow).toFixed(6)}" e2="0" e3="0" e4="0" e5="${(h/oh).toFixed(6)}" e6="0"/><hc:rotMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/></hp:renderingInfo><hc:img binaryItemIDRef="${img.id}" bright="0" contrast="0" effect="REAL_PIC" alpha="0"/><hp:imgRect><hc:pt0 x="0" y="0"/><hc:pt1 x="${ow}" y="0"/><hc:pt2 x="${ow}" y="${oh}"/><hc:pt3 x="0" y="${oh}"/></hp:imgRect><hp:imgClip left="0" right="${ow}" top="0" bottom="${oh}"/><hp:inMargin left="0" right="0" top="0" bottom="0"/><hp:imgDim dimwidth="${ow}" dimheight="${oh}"/><hp:effects/><hp:sz width="${w}" widthRelTo="ABSOLUTE" height="${h}" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="0" affectLSpacing="0" flowWithText="1" allowOverlap="1" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="${model.m+f.y}" horzOffset="${model.m+f.x}"/><hp:outMargin left="0" right="0" top="0" bottom="0"/></hp:pic>`; }).join("");
-  const tbl = `<hp:tbl id="${oid++}" zOrder="0" numberingType="TABLE" textWrap="BEHIND_TEXT" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" rowCnt="${model.rows.length}" colCnt="${model.cols.length}" cellSpacing="0" borderFillIDRef="2" noAdjust="0"><hp:sz width="${model.tw}" widthRelTo="ABSOLUTE" height="${model.th}" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="0" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="${model.m}" horzOffset="${model.m}"/><hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="${CM}" right="${CM}" top="${CM}" bottom="${CM}"/>${trs}</hp:tbl>`;
+  const DX = model.deco && model.deco.length ? decoXml(model.deco, R, {get n(){ return oid; }, set n(v){ oid=v; }}) : null;
+  const tbl = `<hp:tbl id="${oid++}" zOrder="${DX?DX.n+5:0}" numberingType="TABLE" textWrap="BEHIND_TEXT" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" rowCnt="${model.rows.length}" colCnt="${model.cols.length}" cellSpacing="0" borderFillIDRef="2" noAdjust="0"><hp:sz width="${model.tw}" widthRelTo="ABSOLUTE" height="${model.th}" heightRelTo="ABSOLUTE" protect="0"/><hp:pos treatAsChar="0" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="PARA" vertAlign="TOP" horzAlign="LEFT" vertOffset="${model.m}" horzOffset="${model.m}"/><hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="${CM}" right="${CM}" top="${CM}" bottom="${CM}"/>${trs}</hp:tbl>`;
 
-  return `${XMLH}<hs:sec ${NS}><hp:p id="0" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0">${secPr}</hp:run><hp:run charPrIDRef="0">${tbl}${freePics}<hp:t/></hp:run></hp:p></hs:sec>`;
+  return `${XMLH}<hs:sec ${NS}><hp:p id="0" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="0">${secPr}</hp:run><hp:run charPrIDRef="0">${DX?DX.xml:""}${tbl}${freePics}<hp:t/></hp:run></hp:p></hs:sec>`;
 }
 
 function dataUrlBytes(u){ const b=atob(u.split(",")[1]); const a=new Uint8Array(b.length); for(let i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; }
@@ -3588,12 +3762,13 @@ function renderDesigns(){
   const fresh=Object.entries(NEW_DESIGNS).filter(([,d])=>d.kinds.includes(S.kind));
   const canv=Object.entries(CANVAS_DESIGNS).filter(([,d])=>d.kinds.includes(S.kind));
   const base=Object.entries(DESIGNS).filter(([k,d])=>!d.layout && k!=="classic");
-  const T=!GP_PRO ? "basic" : ["all","basic","design"].includes(S.dtab) ? S.dtab : "all";
+  const spc=Object.entries(typeof SPECIAL_DESIGNS!=="undefined"?SPECIAL_DESIGNS:{}).filter(([,d])=>d.kinds.includes(S.kind));
+  let T=!GP_PRO ? "basic" : ["all","basic","design","special"].includes(S.dtab) ? S.dtab : "all"; if(T==="special" && !spc.length) T="all";
   const basic=[["classic",DESIGNS.classic], ...fresh, ...base]; // 기본 시안: 흰 바탕 중심 (예전 '잉크 절약' 9종 포함)
-  const cnt={all:basic.length+canv.length, basic:basic.length, design:canv.length};
-  document.querySelectorAll("#dtabs button[data-t]").forEach(b=>{ const t=b.dataset.t; b.setAttribute("aria-selected", String(t===T)); b.hidden = (t==="design" && !canv.length) || (!GP_PRO && t!=="basic"); b.textContent = ({all:"전체",basic:"기본",design:"디자인"})[t]+` ${cnt[t]}`; });
+  const cnt={all:basic.length+canv.length+(GP_PRO?spc.length:0), basic:basic.length, design:canv.length, special:spc.length};
+  document.querySelectorAll("#dtabs button[data-t]").forEach(b=>{ const t=b.dataset.t; b.setAttribute("aria-selected", String(t===T)); b.hidden = (t==="design" && !canv.length) || (t==="special" && !spc.length) || (!GP_PRO && t!=="basic"); b.textContent = ({all:"전체",basic:"기본",design:"디자인",special:"스페셜"})[t]+` ${cnt[t]}`; });
   const grp=(t,title,list)=> (T==="all"||T===t) && list.length ? (T==="all"?`<div class="dgroup">${title}</div>`:"")+list.map(card).join("") : "";
-  $("designs").innerHTML = grp("basic",`기본 시안 ${basic.length}종 · 흰 바탕 중심`,basic) + grp("design",`디자인 시안 ${canv.length}종 · 배경 강조`,canv);
+  $("designs").innerHTML = grp("basic",`기본 시안 ${basic.length}종 · 흰 바탕 중심`,basic) + grp("design",`디자인 시안 ${canv.length}종 · 배경 강조`,canv) + (GP_PRO ? grp("special",`스페셜 시안 ${spc.length}종 · 표창·축하 (현수막 전용)`,spc) : "");
   if(typeof prBadges==="function" && $("prOn_bn")) try{ prBadges("bn"); }catch(e){}
 }
 /* v111: '강조할 부분' 칸은 없앰 — 예전 시안의 강조는 글자 모양(선택 글자 색·굵게)으로 옮겨 그대로 보이게 */
@@ -3635,6 +3810,15 @@ function renderExFields(){
         <input type="text" data-x="cmpD1" aria-label="왼쪽 설명" placeholder="예: 이용 시작"><input type="text" data-x="cmpD2" aria-label="오른쪽 설명" placeholder="예: 이용 시작"></div>`;
       box.appendChild(el);
       el.querySelectorAll("input").forEach(inp=>{ inp.value=S.ex[inp.dataset.x]||""; inp.oninput=()=>{ S.ex[inp.dataset.x]=inp.value; changed(); }; });
+    } else if(k==="badge"){
+      el.innerHTML=`<div class="lab"><label>경축 배지</label><span>양쪽 동그라미 글자 · 비우면 빠집니다</span></div><div class="spBadge"><input type="text" data-x="bL" maxlength="3" aria-label="왼쪽 배지 글자"><input type="text" data-x="bR" maxlength="3" aria-label="오른쪽 배지 글자"><span class="spPre"><button type="button" class="btn" data-b="경|축">경·축</button><button type="button" class="btn" data-b="축|하">축·하</button><button type="button" class="btn" data-b="祝|賀">祝·賀</button><button type="button" class="btn" data-b="|">없음</button></span></div>`;
+      box.appendChild(el);
+      const ins=[...el.querySelectorAll("input")]; ins.forEach(inp=>{ inp.value=S.ex[inp.dataset.x]??""; inp.oninput=()=>{ S.ex[inp.dataset.x]=inp.value; changed(); }; });
+      el.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{ const [l,r]=b.dataset.b.split("|"); S.ex.bL=l; S.ex.bR=r; ins[0].value=l; ins[1].value=r; changed(); });
+    } else if(k==="medal"){
+      el.innerHTML=`<div class="lab"><label>수상 명단</label><span>한 줄에 하나 (예: 상계1동 (통학로)) · 비우면 메달만 남습니다</span></div>`+[1,2,3].map(i=>`<label class="spMl" for="ex_m${i}">${["🥇 1위 (금)","🥈 2위 (은)","🥉 3위 (동)"][i-1]}</label><textarea id="ex_m${i}" rows="3" data-x="m${i}"></textarea>`).join("");
+      box.appendChild(el);
+      el.querySelectorAll("textarea").forEach(ta=>{ ta.value=S.ex[ta.dataset.x]||""; ta.oninput=()=>{ S.ex[ta.dataset.x]=ta.value; changed(); }; });
     } else {
       const d=EX_FIELDS[k];
       const lb=(D.exLabels&&D.exLabels[k])||d.label;
@@ -3814,7 +3998,7 @@ document.querySelectorAll("#dtabs button[data-t]").forEach(b=>b.addEventListener
 document.querySelectorAll(".mvb[data-step]").forEach(b=>b.addEventListener("click",()=>{ const el=$(b.dataset.step); if(el.disabled) return; el.value=Math.max(+el.min,Math.min(+el.max,(+el.value||0)+(+b.dataset.d))); el.dispatchEvent(new Event("input",{bubbles:true})); }));
 $("designs").addEventListener("click",ev=>{
   const b=ev.target.closest(".dcard"); if(!b) return;
-  S.design=b.dataset.d; document.querySelectorAll("#designs .dcard").forEach(x=>x.setAttribute("aria-pressed", x===b)); syncFields(); changed();
+  S.design=b.dataset.d; try{ spPick(); }catch(e){ console.warn(e); } document.querySelectorAll("#designs .dcard").forEach(x=>x.setAttribute("aria-pressed", x===b)); syncFields(); changed();
 });
 /* 문구마다 지우기 · 되돌리기 (최근 30번) */
 const TX_HIST={top:[],main:[],bottom:[]}, TX_LAST={top:0,main:0,bottom:0};
