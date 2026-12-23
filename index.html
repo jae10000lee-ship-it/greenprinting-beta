@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v133</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v134</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -218,8 +218,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
   .bench{max-height:calc(100vh - 72px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-bottom:12px}
   .bench>.stage{position:sticky;top:0;z-index:6;box-shadow:0 8px 14px -10px rgba(0,0,0,.35)}
   /* v133: 내려받기 도구 줄을 맨 위, 바로 아래 시안 편집 창 — 둘 다 오른쪽 칸을 내려도 위에 고정 */
-  .bench>.actions{order:-2;position:sticky;top:0;z-index:8;background:var(--bg);padding:2px 0 8px;margin-bottom:-4px}
-  .bench>.stage{order:-1;top:var(--actH,58px)}
+  .bench.bnTop>.actions{order:-2;position:sticky;top:0;z-index:8;background:var(--bg);padding:2px 0 8px;margin-bottom:-4px}
+  .bench.bnTop>.stage{order:-1;top:var(--actH,58px)}
 }
 .stage{background:var(--bench);background-image:linear-gradient(var(--bench-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bench-grid) 1px,transparent 1px);background-size:24px 24px;border-radius:var(--r);padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
 #pv{display:block;box-shadow:0 1px 2px rgba(0,0,0,.18),0 6px 22px rgba(0,0,0,.12);max-width:100%}
@@ -661,7 +661,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v133</span><button type="button" class="btn gpAllRst" id="gpAllRst" title="현수막·입간판·명패·라벨 작업을 모두 처음 상태로 (마이페이지 저장 시안은 그대로)">↺ 모든 시안 초기화</button></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v134</span><button type="button" class="btn gpAllRst" id="gpAllRst" title="현수막·입간판·명패·라벨 작업을 모두 처음 상태로 (마이페이지 저장 시안은 그대로)">↺ 모든 시안 초기화</button></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -834,10 +834,10 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
         <button class="btn" type="button" id="bnShare" title="메일·카톡·AI 대화창·한글·PPT로 보내기">📤 공유</button>
         <button class="btn" type="button" id="dlPdf" title="한글 편집용지와 같은 크기의 PDF">PDF</button>
         <button class="btn" type="button" id="bnPrint">🖨 인쇄</button>
-        <span class="note dlnote" id="dlnote">한글에서 열면 원래 글꼴로 나옵니다. <i class="tip" tabindex="0" data-tip="미리보기는 비슷한 무료 글꼴로 보여줍니다. 파일에는 HY견고딕 · HY헤드라인M이 들어갑니다.">ⓘ</i></span>
       </div>
       <p class="note" data-mt="save" style="margin:4px 0 0">PNG는 <b>시안 확인용</b>입니다 (5,500mm 현수막을 2400px로 뽑으면 약 11dpi). 인쇄소에는 <b>HWPX</b>나 <b>PDF</b>를 보내 주세요.</p>
       <div class="prmulti" data-mt="save"><span>여러 시안 한꺼번에 인쇄·PDF</span><button class="linkbtn" type="button" id="goPrBn">디자인 여러 개 골라 비교</button><button class="linkbtn" type="button" id="goPrFav">마이페이지 저장 시안 여러 개 고르기</button></div>
+      <p class="note" data-mt="save" id="dlnote">한글에서 열면 원래 글꼴로 나옵니다. <i class="tip" tabindex="0" data-tip="미리보기는 비슷한 무료 글꼴로 보여줍니다. 파일에는 HY견고딕 · HY헤드라인M이 들어갑니다.">ⓘ</i></p>
       <section class="favs" data-mt="save" id="mypage" aria-labelledby="hf">
         <h2 id="hf">마이페이지<span class="aside" id="favcount"></span></h2>
         <div class="tabs" role="tablist" aria-label="마이페이지 목록">
@@ -4036,7 +4036,7 @@ function kindPack(){ const o=JSON.parse(JSON.stringify({...S, slots:undefined}))
 function emFix(list){ return (list||[]).map(e=>{ if(e.builtin==="symbol"){ e.src=EMB_SYMBOL; e.pw=EMB_SYM_W; e.ph=EMB_SYM_H; } return e; }).filter(e=>e.src); }
 function kindLoad(o){ const slots=S.slots; for(const k of Object.keys(S)) delete S[k]; Object.assign(S, JSON.parse(JSON.stringify(o))); S.slots=slots; S.emblems=emFix(S.emblems);
   try{ uid=Math.max(uid, S.emblems.reduce((m,e)=>Math.max(m,e.id||0),0)+1); }catch(e){} }
-function kindAfter(){ PVSEL.key=null; PVSEL.em=null; PVSEL.multi=null; try{ spSyncBadges(); }catch(e){} try{ ilEnd(); }catch(e){} try{ rstLabel(); }catch(e){} renderKinds(); renderDesigns(); syncFields(); renderEmblems(); try{ arSync(); syncAlignFix(); mkRender(); }catch(e){}
+function kindAfter(){ try{ bnTopSync(); }catch(e){} PVSEL.key=null; PVSEL.em=null; PVSEL.multi=null; try{ spSyncBadges(); }catch(e){} try{ ilEnd(); }catch(e){} try{ rstLabel(); }catch(e){} renderKinds(); renderDesigns(); syncFields(); renderEmblems(); try{ arSync(); syncAlignFix(); mkRender(); }catch(e){}
   for(const k of new Set(["top","main","bottom", ...Object.keys(S.ex||{}), ...Object.keys(S.marks||{})])) MK_PREV[k]=mkTxt(k); kindLinkSync(); changed(); }
 function kindSwitch(k){ if(!KINDS[k]) return; const from=KIND_GRP(S.kind), to=KIND_GRP(k);
   if(from===to){ S.kind=k; [S.w,S.h]=KINDS[k].presets[0]; S.paper=false; S.design=designFor(k,S.design); kindAfter(); return; }
@@ -7417,11 +7417,16 @@ cpScan(document);
     try{ const set=Storage.prototype.setItem; Storage.prototype.setItem=function(k,v){ if(this===localStorage && KEYS.includes(k)) return; return set.call(this,k,v); }; }catch(_){}
     try{ KEYS.forEach(k=>localStorage.removeItem(k)); }catch(_){}
     window.__gpLeave=true; location.reload(); }; })();
+/* v133: 현수막만 — 내려받기 줄을 위로, 글꼴 안내를 인쇄 옆으로 (입간판·안내문·명패·라벨지는 예전 그대로) */
+function bnTopSync(){ try{ const bn=document.querySelector("#appBanner .bench"), n=$("dlnote"), a=bn&&bn.querySelector(":scope>.actions"), pm=bn&&bn.querySelector(":scope>.prmulti"); if(!bn||!n||!a) return;
+  const on=(S.kind||"banner")==="banner"; bn.classList.toggle("bnTop", on);
+  if(on && n.parentElement!==a){ a.appendChild(n); n.classList.add("dlnote"); n.removeAttribute("data-mt"); }
+  else if(!on && n.parentElement===a){ pm ? pm.after(n) : a.after(n); n.classList.remove("dlnote"); n.setAttribute("data-mt","save"); } }catch(e){} }
 /* v133: 고정된 도구 줄 높이만큼 시안 창을 아래에 고정 */
 (function(){ if(!window.ResizeObserver) return; document.querySelectorAll(".bench").forEach(b=>{ const a=b.querySelector(":scope>.actions"); if(!a) return;
   new ResizeObserver(()=>{ if(a.offsetHeight) b.style.setProperty("--actH", a.offsetHeight+"px"); }).observe(a); }); })();
 /* 시작 */
-const restored = restore();
+const restored = restore(); try{ bnTopSync(); }catch(e){}
 renderKinds(); renderDesigns(); syncFields(); renderFavs();
 if(!restored){ addBuiltin("symbol"); } else { try{ spSyncBadges(); }catch(e){} try{ const n=bNormLabels(S.bottom); if(n!==S.bottom){ S.bottom=n; $("t_bottom").value=n; bItemsUI(); } }catch(e){} renderEmblems(); }
 scheduleRender();
