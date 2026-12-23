@@ -1,5 +1,5 @@
 // 그린프린팅 편집기 웹앱 서비스워커: 온라인이면 최신 파일, 오프라인이면 저장본
-const VER='gp-v132';
+const VER='gp-v133';
 const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER&&k!=='gp-fonts').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
