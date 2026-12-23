@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v129</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v130</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,6 +170,8 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .fav[data-pick]::before{content:attr(data-pick);position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#E8590C;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;z-index:2}
 .prflash{animation:prflash 1.4s ease 2}@keyframes prflash{50%{box-shadow:0 0 0 4px rgba(232,89,12,.45)}}
 .dcard[data-pick]{border:2px solid #E8590C!important;border-style:solid!important}
+.gpAllRst{margin-left:10px;font-size:13px;padding:4px 10px;vertical-align:middle;font-weight:600}@media (max-width:700px){.gpAllRst{display:block;margin:8px 0 0;font-size:12.5px;padding:4px 10px}}
+.gpAllRst.armed{background:#FDECEA;border-color:#C0392B;color:#C0392B}
 .spBadge{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.spBadge input{width:3.2em;text-align:center;font-size:18px;font-weight:700}.spBadge .spPre{display:flex;flex-wrap:wrap;gap:4px}.spBadge .btn{padding:4px 8px;font-size:12.5px}.spMl{display:block;font-size:12.5px;font-weight:600;margin:6px 0 2px}
 .dcard[data-pick]::before{content:attr(data-pick);position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:#E8590C;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;z-index:2}
 #printArea{display:none}
@@ -655,7 +657,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v129</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v130</span><button type="button" class="btn gpAllRst" id="gpAllRst" title="현수막·입간판·명패·라벨 작업을 모두 처음 상태로 (마이페이지 저장 시안은 그대로)">↺ 모든 시안 초기화</button></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -1675,7 +1677,7 @@ function bigApply0(st){
 // 줄 맞춤: 맨 윗줄의 시작 자리에 다른 줄의 시작을 맞춤(왼쪽 맞춤). 문구 앞 띄어쓰기는 그만큼 들여 씀
 function blockLineW(T, line){ const sty=T.style||{}, sp=(sty.spacing||0)/100, css=cssFont(sty,100); const t=line.replace(/\s+$/,""); return (fitEm(t,css) + [...t].length*sp)*T.size*(T.ratio||100)/100; }
 /* v113: 입간판·안내문 아랫줄이 ▣ 같은 머리기호 목록(2줄 이상)이면 따로 고르지 않았을 때 기본 '줄 맞춤'(왼쪽 맞춰 가운데) */
-function blockAuto(st){ try{ if((st.kind||"banner")==="banner" || (st.align&&st.align.bottom) || (st.blockAl && "bottom" in st.blockAl)) return {};
+function blockAuto(st){ try{ if((st.kind||"banner")==="banner" || (st.align&&st.align.bottom) || (st.blockAl && "bottom" in st.blockAl) || (DESIGNS[st.design]&&DESIGNS[st.design].noBlock)) return {};
   const L=String(st.bottom||"").split("\n").map(x=>x.trim()).filter(Boolean); return L.length>=2 && L.every(l=>B_HEAD.test(l)) ? {bottom:true} : {}; }catch(e){ return {}; } }
 function blockAlign(m, st){ const au=blockAuto(st), ba={...au, ...(st.blockAl||{})};
   for(const k of ["top","main","bottom"]){ if(!ba[k]) continue;
@@ -1811,7 +1813,10 @@ function buildModel0(st){
     return m;
   }
   const yo=st.yoff||{};
-  if(!st._noOff && ["top","main","bottom"].some(k=>yo[k])){ return applyYoff(buildModel({...st, _noOff:true}), yo); }
+  if(!st._noOff && ["top","main","bottom"].some(k=>yo[k])){ const m0=buildModel({...st, _noOff:true}); let yo2=yo;
+    /* v130: 아랫줄이 줄마다 다른 칸(선·이름 칸과 짝)으로 나뉜 시안은 위아래 옮기기를 쓰지 않음 → 선과 선 사이 가운데·이름 칸과 나란히 유지 */
+    if(yo.bottom && new Set(m0.cells.filter(c=>c.key==="bottom" && c.text).map(c=>c.r)).size>1){ yo2={...yo, bottom:0}; m0.yoffList=true; }
+    return ["top","main","bottom"].some(k=>yo2[k]) ? applyYoff(m0, yo2) : m0; }
   // 좌우로 옮겨도 글자 크기는 그대로: 옮기지 않은 배치를 만든 뒤 여백만 바꿔 남는 자리까지만 옮김
   const shf=st.shift||{};
   if(!st._noShift){
@@ -2604,7 +2609,7 @@ const CANVAS_DESIGNS = {
       });
       return g;
     }},
-  c_stand_checklist:{ set:"canvas", kinds:["stand"], name:"준비물 확인형", desc:"□ 체크 칸과 항목·설명, 아래 안내 한 줄", a:"#8B352C",
+  c_stand_checklist:{ set:"canvas", kinds:["stand"], noBlock:true, name:"준비물 확인형", desc:"□ 체크 칸과 항목·설명, 아래 안내 한 줄", a:"#8B352C",
     fields:["note"], exLabels:{note:"맨 아래 안내 (예: 교육 시작 10분 전까지 입실)"}, labels:{bottom:"확인 항목"},
     bottomHint:"한 줄에 하나씩 '항목 : 설명' (예: 신분증 : 본인 확인 후 입장)",
     layout(e){
@@ -2618,8 +2623,8 @@ const CANVAS_DESIGNS = {
       if(e.hasEm) g.cells.push({r:"H",c:"E",em:{align:"RIGHT"}});
       g.cells.push({r:"T",c:["C","E"],t:{k:"main",text:e.st.main,s:ST.title(e),wrap:true}});
       items.forEach(([nm,d],i)=>{
-        g.cells.push({r:["I"+i+"a","I"+i+"b"],c:"C",t:{k:"box",text:"□",s:{font:"HY헤드라인M",color:e.a,ratio:100,align:"LEFT",sizeFrac:.75},group:"bx"},va:"TOP"});
-        g.cells.push({r:"I"+i+"a",c:["X","E"],t:{k:"bottom",text:nm,s:{...ST.body(e),color:INK,sizeFrac:.62,bold:true},group:"nm"}});
+        g.cells.push({r:"I"+i+"a",c:"C",t:{k:"box",text:"□",s:{font:"HY헤드라인M",color:e.a,ratio:100,align:"LEFT",sizeFrac:.75},group:"bx"}}); if(d) g.cells.push({r:"I"+i+"b",c:"C"});
+        g.cells.push({r:"I"+i+"a",c:["X","E"],t:{k:"bottom",text:nm,s:{...ST.body(e),color:INK,sizeFrac:.62,bold:true,align:"LEFT"},group:"nm"}});
         if(d) g.cells.push({r:"I"+i+"b",c:["X","E"],t:{k:"desc",text:d,s:{...ST.sub(e),sizeFrac:.62},group:"ds"},va:"TOP"});
       });
       if(note) g.cells.push({r:"N",c:["C","E"],t:{k:"note",text:note,s:{...ST.sub(e),sizeFrac:.5},wrap:true},b:{t:"rule"}});
@@ -4027,7 +4032,7 @@ function kindSwitch(k){ if(!KINDS[k]) return; const from=KIND_GRP(S.kind), to=KI
   if(from===to){ S.kind=k; [S.w,S.h]=KINDS[k].presets[0]; S.paper=false; S.design=designFor(k,S.design); kindAfter(); return; }
   S.slots={...(S.slots||{}), [from]:kindPack()};
   const sv=S.slots[to];
-  if(sv){ kindLoad(sv); }
+  if(sv){ kindLoad(sv); try{ S.bottom=bNormLabels(S.bottom); }catch(_){} }
   else { const keep={}; KIND_CARRY.concat(KIND_STYLE).forEach(x=>keep[x]=JSON.parse(JSON.stringify(S[x]??null))); kindLoad({...JSON.parse(JSON.stringify(S_DEF0)), ...keep, isExample:S.isExample});
     S.kind=k; [S.w,S.h]=KINDS[k].presets[0]; S.paper=false; S.design=designFor(k,S.design);
     if(to!=="banner" && S.isExample && S.bottom===EXAMPLE.bottom.replace(/    /g,"\n")) S.bottom=STAND_EX_BOTTOM; else bNormLabels(S.bottom)!==S.bottom && (S.bottom=bNormLabels(S.bottom)); }
@@ -7390,10 +7395,17 @@ function cpScan(root){ (root.querySelectorAll ? root : document).querySelectorAl
 new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1){ if(n.matches && n.matches('input[type="color"]')) cpEnhance(n); else if(n.querySelectorAll) cpScan(n); } }).observe(document.body, {childList:true, subtree:true});
 cpScan(document);
 
+/* v130: 모든 시안 초기화 — 현수막·입간판·명패·라벨 작업을 처음 상태로 (마이페이지 저장 시안·PRO 해제·최근 색은 그대로) */
+(function(){ const b=$("gpAllRst"); if(!b) return; let tm=null; const lab=b.textContent;
+  b.onclick=()=>{ if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent="한 번 더 누르면 모두 초기화"; toast("현수막·입간판·명패·라벨 작업 내용이 모두 지워집니다. 마이페이지에 저장한 시안은 그대로 남습니다."); clearTimeout(tm); tm=setTimeout(()=>{ b.classList.remove("armed"); b.textContent=lab; }, 4000); return; }
+    clearTimeout(tm); const KEYS=["banner-maker-v1","gp-nameplate-v1","gp-nameplate-v2","gp-label-v1","gp-mode","gp-reset","gp-mtab"];
+    try{ const set=Storage.prototype.setItem; Storage.prototype.setItem=function(k,v){ if(this===localStorage && KEYS.includes(k)) return; return set.call(this,k,v); }; }catch(_){}
+    try{ KEYS.forEach(k=>localStorage.removeItem(k)); }catch(_){}
+    window.__gpLeave=true; location.reload(); }; })();
 /* 시작 */
 const restored = restore();
 renderKinds(); renderDesigns(); syncFields(); renderFavs();
-if(!restored){ addBuiltin("symbol"); } else { try{ spSyncBadges(); }catch(e){} renderEmblems(); }
+if(!restored){ addBuiltin("symbol"); } else { try{ spSyncBadges(); }catch(e){} try{ const n=bNormLabels(S.bottom); if(n!==S.bottom){ S.bottom=n; $("t_bottom").value=n; bItemsUI(); } }catch(e){} renderEmblems(); }
 scheduleRender();
 npInit(); lbInit();
 gpApply(); if(!GP_PRO){ renderDesigns(); scheduleRender(); }
