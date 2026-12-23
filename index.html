@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v134</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v135</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -661,7 +661,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v134</span><button type="button" class="btn gpAllRst" id="gpAllRst" title="현수막·입간판·명패·라벨 작업을 모두 처음 상태로 (마이페이지 저장 시안은 그대로)">↺ 모든 시안 초기화</button></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v135</span><button type="button" class="btn gpAllRst" id="gpAllRst" title="현수막·입간판·명패·라벨 작업을 모두 처음 상태로 (마이페이지 저장 시안은 그대로)">↺ 모든 시안 초기화</button></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -3683,7 +3683,7 @@ const noteKey = (k,w,h)=>`${k}:${w}x${h}`;
 const DEFAULT_NOTES = {"banner:5500x900":"소강당", "banner:8000x900":"대강당"};
 const noteOf = (k,w,h)=>{ const key=noteKey(k,w,h); return key in sizeNotes ? sizeNotes[key] : (DEFAULT_NOTES[key]||""); };
 function saveNotes(){ try{ localStorage.setItem(NOTE_KEY, JSON.stringify(sizeNotes)); }catch(e){} }
-function renderKinds(){
+function renderKinds(){ try{ bnTopSync(); kindLinkSync(); }catch(_){}
   const shown=Object.entries(KINDS).filter(([,v])=>!v.hidden);
   $("kinds").style.gridTemplateColumns=`repeat(${shown.length},1fr)`;
   $("kinds").innerHTML = shown.map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${S.kind===k}">${v.name}<small>실물 ÷ ${v.div}${k==="stand"?" · 용지는 ÷ 1":""}</small></button>`).join("");
@@ -4028,7 +4028,7 @@ $("kinds").addEventListener("click",ev=>{
   const b=ev.target.closest("button[data-k]"); if(!b) return;
   kindSwitch(b.dataset.k);
 });
-/* 현수막·입간판은 따로 저장(한쪽을 고쳐도 다른 쪽 서식이 흐트러지지 않게). 처음 넘어갈 때만 문구·엠블럼을 옮겨 옴 */
+/* 현수막·입간판은 따로 저장(한쪽을 고쳐도 다른 쪽 서식이 흐트러지지 않게). v135: 처음 넘어갈 때도 처음 예시 그대로 — 다른 쪽 시안은 "시안 가져오기"를 눌렀을 때만 가져옴 */
 const KIND_GRP = k => k==="banner" ? "banner" : "stand";
 const KIND_CARRY = ["top","main","bottom","hl","ex","emblems"];
 const KIND_STYLE = ["marks","colors","hlColorOn","hlBold"];
@@ -4038,14 +4038,17 @@ function kindLoad(o){ const slots=S.slots; for(const k of Object.keys(S)) delete
   try{ uid=Math.max(uid, S.emblems.reduce((m,e)=>Math.max(m,e.id||0),0)+1); }catch(e){} }
 function kindAfter(){ try{ bnTopSync(); }catch(e){} PVSEL.key=null; PVSEL.em=null; PVSEL.multi=null; try{ spSyncBadges(); }catch(e){} try{ ilEnd(); }catch(e){} try{ rstLabel(); }catch(e){} renderKinds(); renderDesigns(); syncFields(); renderEmblems(); try{ arSync(); syncAlignFix(); mkRender(); }catch(e){}
   for(const k of new Set(["top","main","bottom", ...Object.keys(S.ex||{}), ...Object.keys(S.marks||{})])) MK_PREV[k]=mkTxt(k); kindLinkSync(); changed(); }
+/* 그 종류의 처음 상태(예시 문구 + 심볼). slots(다른 쪽 작업)는 그대로 */
+function kindFresh(k){ kindLoad(S_DEF0); S.emblems=[];
+  if(KIND_GRP(k)!=="banner"){ S.kind=k; [S.w,S.h]=KINDS[k].presets[0]; S.paper=false; S.design=designFor(k,S.design); S.bottom=STAND_EX_BOTTOM; }
+  addBuiltin("symbol"); }
 function kindSwitch(k){ if(!KINDS[k]) return; const from=KIND_GRP(S.kind), to=KIND_GRP(k);
   if(from===to){ S.kind=k; [S.w,S.h]=KINDS[k].presets[0]; S.paper=false; S.design=designFor(k,S.design); kindAfter(); return; }
   S.slots={...(S.slots||{}), [from]:kindPack()};
   const sv=S.slots[to];
   if(sv){ kindLoad(sv); try{ S.bottom=bNormLabels(S.bottom); }catch(_){} }
-  else { const keep={}; KIND_CARRY.concat(KIND_STYLE).forEach(x=>keep[x]=JSON.parse(JSON.stringify(S[x]??null))); kindLoad({...JSON.parse(JSON.stringify(S_DEF0)), ...keep, isExample:S.isExample});
-    S.kind=k; [S.w,S.h]=KINDS[k].presets[0]; S.paper=false; S.design=designFor(k,S.design);
-    if(to!=="banner" && S.isExample && S.bottom===EXAMPLE.bottom.replace(/    /g,"\n")) S.bottom=STAND_EX_BOTTOM; else bNormLabels(S.bottom)!==S.bottom && (S.bottom=bNormLabels(S.bottom)); }
+  else kindFresh(k);
+  try{ txClear(); }catch(_){}
   kindAfter(); toast(`${KINDS[k].name}${krRo(KINDS[k].name)} 바꿨습니다. ${KINDS[from==="banner"?"banner":"stand"].name} 설정은 따로 그대로 남아 있습니다.`); }
 /* 다른 쪽(현수막↔입간판) 문구·엠블럼·글자 색을 가져오기 */
 function kindImport(){ const other = KIND_GRP(S.kind)==="banner" ? "stand" : "banner", sv=S.slots&&S.slots[other];
@@ -4082,6 +4085,7 @@ $("designs").addEventListener("click",ev=>{
 });
 /* 문구마다 지우기 · 되돌리기 (최근 30번) */
 const TX_HIST={top:[],main:[],bottom:[]}, TX_LAST={top:0,main:0,bottom:0};
+function txClear(){ for(const k in TX_HIST){ TX_HIST[k].length=0; TX_LAST[k]=0; } txSync(); }  /* v135: 종류가 바뀌면 칸별 되돌리기에 다른 쪽 문구가 나오지 않게 */
 function txPush(k, v, force){ const now=Date.now(); const h=TX_HIST[k]; if(force || now-TX_LAST[k]>900){ if(h[h.length-1]!==v){ h.push(v); if(h.length>30) h.shift(); } } TX_LAST[k]=now; txSync(); }
 function txSync(){ document.querySelectorAll("[data-undo]").forEach(b=>b.disabled=!TX_HIST[b.dataset.undo].length); }
 document.querySelectorAll("[data-clear]").forEach(b=>b.onclick=()=>{ const k=b.dataset.clear; if(!S[k]) return; txPush(k, S[k], true); S[k]=""; $("t_"+k).value=""; S.isExample=false; $("examplebar").hidden=true; changed(); $("t_"+k).focus(); toast("지웠습니다. '되돌리기'로 되살릴 수 있습니다."); });
@@ -5267,6 +5271,8 @@ function addRecent(){
 }
 let myTab = "saved";
 function loadInto(f){
+  // v135: 다른 종류의 시안을 불러오면 지금 작업을 먼저 따로 보관하고, 이쪽 설정이 섞이지 않게 처음 상태 위에 불러옴
+  { const from=KIND_GRP(S.kind), to=KIND_GRP(f.state.kind); if(from!==to){ S.slots={...(S.slots||{}), [from]:kindPack()}; kindFresh(favKind(f.state).kind||f.state.kind); Object.assign(S, favState(f)); txClear(); kindAfter(); return; } }
   Object.assign(S, favState(f));
   renderKinds(); renderDesigns(); syncFields(); renderEmblems();
   changed();
