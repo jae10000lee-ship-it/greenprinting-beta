@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v130</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v131</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -657,7 +657,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v130</span><button type="button" class="btn gpAllRst" id="gpAllRst" title="현수막·입간판·명패·라벨 작업을 모두 처음 상태로 (마이페이지 저장 시안은 그대로)">↺ 모든 시안 초기화</button></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v131</span><button type="button" class="btn gpAllRst" id="gpAllRst" title="현수막·입간판·명패·라벨 작업을 모두 처음 상태로 (마이페이지 저장 시안은 그대로)">↺ 모든 시안 초기화</button></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -720,7 +720,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
       </section>
 
       <section class="step" data-mt="size" aria-labelledby="h2">
-        <h2 id="h2"><span class="n">2</span>시안 선택<span class="aside">기본형은 흰 바탕 중심 · 디자인형은 배경 강조</span></h2>
+        <h2 id="h2"><span class="n">2</span>시안 선택<span class="aside">기본형 흰 바탕 · 디자인형 배경 강조 · 스페셜 표창·축하</span></h2>
         <div class="tabs dtabs" role="tablist" aria-label="시안 종류" id="dtabs" style="margin:-4px 0 12px"><button type="button" role="tab" data-t="all">전체</button><button type="button" role="tab" data-t="basic">기본</button><button type="button" role="tab" data-t="design">디자인</button><button type="button" role="tab" data-t="special">스페셜</button><button type="button" class="gpMore" id="gpMoreBtn" hidden>🔒 PRO에서 시안 더 보기</button></div>
         <div class="prbar" id="prBar_bn"><button class="btn sm" type="button" id="prOn_bn" aria-pressed="false">🖨 여러 시안 A4로 뽑기</button><span class="prctl" id="prCtl_bn" hidden><span class="note" id="prCnt_bn"></span><button class="btn sm primary" type="button" id="prPv_bn">👁 미리보기</button><button class="btn sm" type="button" id="prPrint_bn">인쇄</button><button class="btn sm" type="button" id="prPdf_bn">PDF로 저장</button><button class="linkbtn" type="button" id="prAll_bn">모두</button><button class="linkbtn" type="button" id="prNone_bn">비우기</button></span></div>
         <div class="designs" id="designs"></div>
@@ -1117,6 +1117,12 @@ const CM = 141;               // 셀 안쪽 여백 (0.5mm)
 /* v125: 받침에 따라 '으로/로' (ㄹ 받침은 '로') */
 /* v125: 파일 이름 날짜는 이 기기 시간(한국 시간) 기준 */
 function localYmd(d){ d=d||new Date(); const z=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`; }
+/* v131: 을/를 자동 (받침 · 숫자 · 영문 · 끝 따옴표/괄호 무시) */
+function krEul(w){ const t=String(w||"").replace(/[\s"'“”‘’「」『』()\[\]{}<>.,!?~·…:;\-_]+$/,""); const ch=t.slice(-1); if(!ch) return "을(를)";
+  const c=ch.charCodeAt(0)-0xAC00; if(c>=0 && c<11172) return c%28 ? "을" : "를";
+  if(/[0-9]/.test(ch)) return "013678".includes(ch) ? "을" : "를";
+  if(/[a-z]/i.test(ch)) return "lmnr".includes(ch.toLowerCase()) ? "을" : "를";
+  return "을(를)"; }
 function krRo(w){ const c=String(w||"").trim().slice(-1).charCodeAt(0)-0xAC00; if(!(c>=0 && c<11172)) return "로"; const j=c%28; return (j===0||j===8)?"로":"으로"; }
 const KINDS = {
   banner:{name:"현수막", div:7.5, presets:[[3000,600],[3500,600],[5500,900],[2000,600],[8000,900]]},
@@ -3213,7 +3219,7 @@ const SP_SAMPLE_M={top:"2026 노원구 안전체험 한마당 · 우리 동네 �
   ex:{m1:"상계1동 (통학로)\n공릉2동 (야간 귀갓길)\n중계본동 (어린이 안전)", m2:"하계1동 (공원)\n월계3동 (하천변)\n상계6·7동 (골목 CCTV)\n중계2·3동 (비상벨)", m3:"공릉1동 (횡단보도)\n상계3·4동 (침수 위험지)\n월계1동 (경사로 결빙)\n하계2동 (안심 귀갓길)"}};
 const spDesign=(o)=>({set:"special", special:true, clear:true, kinds:["banner"], fields:["badge"], ...o});
 const SPECIAL_DESIGNS = {
-  sp_ribbon: spDesign({ name:"리본 제목형", desc:"분홍 리본 제목 · 경축 배지 · 아래 가는 물결선", a:"#1E3F8F", labels:{top:"리본 속 글자"},
+  sp_ribbon: spDesign({ name:"리본 제목형", desc:"진분홍 리본 제목 · 경축 배지 · 아래 가는 물결선", a:"#1E3F8F", labels:{top:"리본 속 글자"},
     text:{top:{color:"#FFFFFF",font:"HY헤드라인M"}, main:{color:"#1B6F86",hl:"#1E3F8F",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}},
     sample:{top:"재난안전 분야", main:"2026 재난관리평가 행정안전부장관 표창", hl:"행정안전부장관 표창", bottom:"서울특별시 노원구"},
     layout(e){ const top=e.txt("top"), bot=oneLine(e), L=e.ems.some(x=>x.side!=="right"), Rr=e.ems.some(x=>x.side==="right");
@@ -3227,9 +3233,9 @@ const SPECIAL_DESIGNS = {
       return g; },
     deco(e,m){ const out=[]; spWave(out,m,520,470,520,495,"#7FBF4D",5); spWave(out,m,548,500,548,525,"#F2C230",4);
       const b=spBox(m,"rib"); if(b){ const n=b.h*0.36, x0=b.x, x1=b.x+b.w, y0=b.y+b.h*0.06, y1=b.y+b.h*0.94, ym=(y0+y1)/2, ew=b.h*0.55;
-        out.push({k:"poly",fill:"#F7B5C8",pts:[[x0,y0],[x1,y0],[x1-n,ym],[x1,y1],[x0,y1],[x0+n,ym]]},
-          {k:"poly",fill:"#EE8FAE",pts:[[x0,y0],[x0+n,ym],[x0,y1],[x0-ew,y1],[x0-ew+n*0.9,ym],[x0-ew,y0]]},
-          {k:"poly",fill:"#EE8FAE",pts:[[x1,y0],[x1-n,ym],[x1,y1],[x1+ew,y1],[x1+ew-n*0.9,ym],[x1+ew,y0]]}); }
+        out.push({k:"poly",fill:"#D2467A",pts:[[x0,y0],[x1,y0],[x1-n,ym],[x1,y1],[x0,y1],[x0+n,ym]]},
+          {k:"poly",fill:"#B02D60",pts:[[x0,y0],[x0+n,ym],[x0,y1],[x0-ew,y1],[x0-ew+n*0.9,ym],[x0-ew,y0]]},
+          {k:"poly",fill:"#B02D60",pts:[[x1,y0],[x1-n,ym],[x1,y1],[x1+ew,y1],[x1+ew-n*0.9,ym],[x1+ew,y0]]}); }
       spBadges(out,e,m); return out; } }),
   sp_diag: spDesign({ name:"모서리 사선형", desc:"왼쪽 아래·오른쪽 위 4색 사선 띠 · 경축 배지", a:"#3A2C8C",
     text:{top:{color:INK,font:"HY헤드라인M"}, main:{color:"#1E3F6E",hl:"#8A2C8A",font:"HY헤드라인M"}, bottom:{color:INK,font:"맑은 고딕"}}, sample:SP_SAMPLE_PRIZE,
@@ -3267,7 +3273,7 @@ function spCheckerLayout(e){ const top=e.txt("top"), bot=oneLine(e), L=e.ems.som
   if(L) g.cells.push({r:["K","B"],c:"EL",em:{side:"left"}}); if(Rr) g.cells.push({r:["K","B"],c:"ER",em:{side:"right"}});
   return g; }
 const SP_INFO="한 줄에 하나씩 (예: 일시 : 12. 22.(화) 14:00) · 두 줄 이상이면 나란히 놓입니다";
-const SP_PLAIN_NAME={sp_ribbon:["리본 제목 안내형","분홍 리본 제목 · 가는 물결선 · 일시·장소"], sp_diag:["모서리 사선 안내형","왼쪽 아래·오른쪽 위 4색 사선 띠 · 일시·장소"], sp_diagB:["모서리 사선 안내형 B","초록·파랑 사선 띠 · 일시·장소"],
+const SP_PLAIN_NAME={sp_ribbon:["리본 제목 안내형","진분홍 리본 제목 · 가는 물결선 · 일시·장소"], sp_diag:["모서리 사선 안내형","왼쪽 아래·오른쪽 위 4색 사선 띠 · 일시·장소"], sp_diagB:["모서리 사선 안내형 B","초록·파랑 사선 띠 · 일시·장소"],
   sp_up:["위쪽 사선 안내형","위쪽 두 모서리 4색 띠 · 아래는 색 없음"], sp_upB:["위쪽 사선 안내형 B","위쪽 두 모서리 초록·파랑 띠"], sp_cross:["엇갈림 사선 안내형","엇갈리는 4색 띠 · 가는 삼각선"],
   sp_crossSym:["엇갈림 사선 안내형 대칭","위쪽 두 모서리 엇갈림 띠 · 좌우 대칭"], sp_medal:["네모 무늬 안내형","왼쪽 위·오른쪽 아래 하늘색 네모 무늬"], sp_medalSym:["네모 무늬 안내형 대칭","위쪽 두 모서리 하늘색 네모 무늬"]};
 const SP_PLAIN_SAMPLE={
@@ -3296,7 +3302,7 @@ function spSyncBadges(){ const D=DESIGNS[S.design], on=S.kind==="banner" && D &&
     if(!t){ if(E){ S.emblems=S.emblems.filter(x=>x!==E); ch=true; } continue; }
     if(!E){ if(!m) m=buildModel({...S, emblems:S.emblems.filter(x=>!x.badge)}); const b=spBox(m,sd); if(!b) continue;
       const k=S.design.startsWith("sp_medal")?0.74:0.85, d=Math.min(b.w,b.h)*k/0.95, B=Math.min(m.tw,m.th)*0.2;
-      E={id:uid++, name:"경축 배지", badge:sd, builtin:"badge", src:"", pw:360, ph:360, side:sd==="bL"?"left":"right", scale:Math.max(10,Math.min(400,Math.round(d/B*100))), stretch:100,
+      E={id:uid++, name:"경축 배지", badge:sd, builtin:"badge", src:"", pw:360, ph:360, side:sd==="bL"?"left":"right", scale:Math.max(10,Math.min(400,Math.round(d/B*20)*5)), stretch:100,
         free:{x:(b.x-m.m+b.w/2)/m.tw, y:(b.y-m.m+b.h/2)/m.th}};
       S.emblems.push(E); ch=true; }
     if(E.bch!==t || E.bcol!==col){ E.bch=t; E.bcol=col; E.src=spBadgePng(t,col); E.name=`경축 배지 「${t}」`; ch=true; } }
@@ -3697,20 +3703,20 @@ function renderEmblems(){
     row.innerHTML = `<div class="thumb"><img alt=""></div>
       <div class="body"><div class="row"><span class="name"></span><button class="bgbtn btn" type="button" style="margin-left:auto;font-size:12px;padding:3px 8px" title="로고 바깥의 흰 배경을 투명하게 / 되돌리기"></button><button class="delbtn" type="button">로고 삭제</button></div>
         <div class="row"><select aria-label="위치"><option value="left">왼쪽</option><option value="right">오른쪽</option></select>
-        <div class="size" style="flex:1"><span>크기</span><input type="range" class="rs" min="20" max="300" step="5" aria-label="로고 크기"><output class="os"></output></div></div>
+        <div class="size" style="flex:1"><span>크기</span><input type="range" class="rs" min="10" max="400" step="1" aria-label="로고 크기"><output class="os"></output></div></div>
         <div class="row"><label class="chk" style="font-size:12px"><input type="checkbox" class="lk"> 원래 비율 유지</label>
         <div class="size" style="flex:1"><span>가로 비율</span><input type="range" class="rw" min="20" max="400" step="5" aria-label="로고 가로 비율"><output class="ow"></output></div></div></div>`;
     row.querySelector("img").src = e.src;
     row.querySelector(".name").textContent = e.name;
     const sel=row.querySelector("select"); sel.value=e.side;
     const rng=row.querySelector(".rs"), out=row.querySelector(".os");
-    rng.max = (DESIGNS[S.design]&&DESIGNS[S.design].layout) ? 300 : 100; rng.value=e.scale; out.textContent=e.scale+"%";
+    rng.min = e.free ? 10 : 20; rng.max = e.free ? 400 : (DESIGNS[S.design]&&DESIGNS[S.design].layout) ? 300 : 100; rng.step = e.badge ? 5 : 1; e.scale=Math.round(+e.scale||85); rng.value=e.scale; out.textContent=rng.value+"%";
     const lk=row.querySelector(".lk"), rw=row.querySelector(".rw"), ow=row.querySelector(".ow");
     const st0=e.stretch||100; lk.checked = st0===100 && !e.unlocked; rw.value=st0; ow.textContent=st0+"%"; rw.disabled=lk.checked;
     lk.onchange=()=>{ e.unlocked=!lk.checked; if(lk.checked){ e.stretch=100; rw.value=100; ow.textContent="100%"; } rw.disabled=lk.checked; changed(); };
     rw.oninput=()=>{ e.stretch=+rw.value; ow.textContent=e.stretch+"%"; changed(); };
     sel.onchange=()=>{ e.side=sel.value; changed(); };
-    rng.oninput=()=>{ if(!e.free && bnEmDockable() && +rng.value>100 && +rng.value>(+e.scale||85)){ bnEmScale(e,+rng.value); return; } e.scale=+rng.value; out.textContent=e.scale+"%"; changed(); };
+    rng.oninput=()=>{ if(!e.free && bnEmDockable() && +rng.value>100 && +rng.value>(+e.scale||85)){ bnEmScale(e,+rng.value); return; } e.scale=+rng.value; out.textContent=rng.value+"%"; changed(); };
     row.querySelector(".delbtn").onclick=()=>{ S.emblems=S.emblems.filter(x=>x!==e); spBadgeDel(e); renderEmblems(); changed(); };
     { const bb=row.querySelector(".bgbtn"); if(e.builtin) bb.remove(); else { bb.textContent=e.src0?"배경 되돌리기":"흰 배경 지우기"; bb.onclick=()=>bgToggle(e, ()=>{ renderEmblems(); changed(); }); } }
     list.appendChild(row);
@@ -4192,7 +4198,7 @@ function bnEmDetach(E){ if(E.free) return false; const r=bnEmRects().find(r=>r.e
   if(!bnEmDetach.told){ bnEmDetach.told=true; toast("엠블럼을 칸에서 떼어 냈습니다. 글자는 그대로 두고 엠블럼만 커지고 움직입니다. 되돌리기: 우클릭 → 시안 칸에 다시 넣기"); }
   return true; }
 function bnEmScale(e,v){ if(!e.free && bnEmDockable() && v>(+e.scale||85) && v>100){ const f=v/(+e.scale||85); if(bnEmDetach(e)){ e.scale=Math.max(10,Math.min(400,Math.round(e.scale*f))); renderEmblems(); changed(); return; } }
-  e.scale=Math.max(e.free?10:20,Math.min(e.free?400:(DESIGNS[S.design]&&DESIGNS[S.design].layout)?300:100,Math.round(v))); renderEmblems(); changed(); }
+  e.scale=Math.max(e.free?10:20,Math.min(e.free?400:(DESIGNS[S.design]&&DESIGNS[S.design].layout)?300:100, e.badge ? Math.round(v/5)*5 : Math.round(v))); renderEmblems(); changed(); }
 function bnEmY(key,v){ v=Math.max(-400,Math.min(400,Math.round(v))); const old=(S.emY||{})[key]||0; if(v===old) return;
   // 칸이 작아도 아래 빈 자리까지 내려갈 수 있게 범위를 넓히되, 더 갈 수 없으면 값도 멈춤
   const pos=val=>{ try{ const m=buildModel({...S, emY:{...(S.emY||{}), [key]:val}}), c=m.cells.find(c=>c.emblems && emKeyOf(c)===key); return c ? c.y+c.h/2+(c.emDy||0) : null; }catch(e){ return null; } };
@@ -4331,6 +4337,7 @@ function bnFloat(){ const f=$("pvFloat"), cv=$("pv"), m=render.m; if(!f) return;
     if(drag.em){ const E=drag.em, ev=e;
       if(E.e.free){ const e=E.e;   /* v123: 여기 e는 엠블럼 — Shift는 ev(이벤트)에서 읽어야 모서리 비례 크기 조절이 됨 */
         if(E.handle){ if(!!drag.fine!==!!ev.shiftKey){ drag.fine=!!ev.shiftKey; drag.sc0=e.scale||85; drag.p=p; return; } bnEmScale(e, drag.sc0*(1+(dx+dy)/2/Math.max(20,E.h*render.sc)*(drag.fine?0.2:1))); return; }
+        if(E.edge && e.badge){ const d=E.edge==="e"?dx:E.edge==="w"?-dx:E.edge==="s"?dy:-dy; bnEmScale(e, drag.sc0*(1+d/Math.max(20,E.h*render.sc))); return; }  /* 배지는 동그라미 유지: 옆 손잡이도 비례 크기 */
         if(E.edge==="e"||E.edge==="w"){ const d=(E.edge==="e"?dx:-dx)/render.sc; e.stretch=emStClamp(E.st0*Math.max(E.w*0.2,E.w+d)/E.w); renderEmblems(); changed(); return; }
         if(E.edge){ const d=(E.edge==="s"?dy:-dy)/render.sc, nh=Math.max(E.h*0.15,E.h+d); e.scale=Math.max(10,Math.min(400,Math.round(E.sc0*nh/E.h))); e.stretch=emStClamp(E.st0*E.sc0/e.scale); renderEmblems(); changed(); return; }
         if(Math.abs(dx)<2 && Math.abs(dy)<2) return; const cl=v=>Math.max(0,Math.min(1,v));
@@ -5298,17 +5305,17 @@ function renderFavs(){
     const st=f.state, d=new Date(f.saved);
     el.querySelector(".mt").textContent=`${KINDS[st.kind].name} ${sizeLabel(st.kind,st.w,st.h)} · ${DESIGNS[st.design].name} · ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
     const cv=el.querySelector("canvas"); cv.dataset.fav=f.id; cv.dataset.src=mine?"saved":"recent";
-    el.querySelector(".load").onclick=()=>{ loadInto(f); toast(`"${f.name}"을(를) 불러왔습니다.`); window.scrollTo({top:0,behavior:"smooth"}); };
+    el.querySelector(".load").onclick=()=>{ loadInto(f); toast(`"${f.name}"${krEul(f.name)} 불러왔습니다.`); window.scrollTo({top:0,behavior:"smooth"}); };
     el.querySelector(".date").onclick=()=>{ loadInto(f); setTimeout(()=>{ const ok=selectDate(); toast(ok?"날짜 부분을 골라 두었습니다. 새 날짜를 입력하세요.":"날짜를 찾지 못했습니다. 아랫줄 문구에서 날짜를 고쳐 주세요."); },60); };
     if(mine) el.querySelector(".over").onclick=()=>{
       const old=f.state; f.state=snapshot(); f.saved=Date.now();
       if(!saveFavs()){ f.state=old; toast("저장 공간이 부족합니다. 안 쓰는 시안을 지워 주세요."); return; }
-      renderFavs(); toast(`"${f.name}"을(를) 지금 내용으로 바꿨습니다.`);
+      renderFavs(); toast(`"${f.name}"${krEul(f.name)} 지금 내용으로 바꿨습니다.`);
     };
     else el.querySelector(".keep").onclick=()=>{
       const nf={id:Date.now(), name:f.name, saved:Date.now(), state:JSON.parse(JSON.stringify(f.state))};
       favs.unshift(nf); if(!saveFavs()){ favs.shift(); toast("저장 공간이 부족합니다."); return; }
-      renderFavs(); toast(`"${f.name}"을(를) 저장한 시안에 넣었습니다.`);
+      renderFavs(); toast(`"${f.name}"${krEul(f.name)} 저장한 시안에 넣었습니다.`);
     };
     const del=el.querySelector(".del");
     del.onclick=()=>{
@@ -5339,7 +5346,7 @@ $("favadd").onclick=()=>{
   const f={id:Date.now(), name, saved:Date.now(), state:snapshot()};
   favs.unshift(f);
   if(!saveFavs()){ favs.shift(); toast("저장 공간이 부족합니다. 큰 엠블럼 그림이 있거나 저장한 시안이 많으면 일부를 지워 주세요."); return; }
-  $("favname").value=""; renderFavs(); toast(`"${name}"을(를) 마이페이지에 저장했습니다.`); myTab="saved"; renderFavs();
+  $("favname").value=""; renderFavs(); toast(`"${name}"${krEul(name)} 마이페이지에 저장했습니다.`); myTab="saved"; renderFavs();
 };
 $("favname").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("favadd").click(); } });
 $("favexport").onclick=()=>{
@@ -6045,7 +6052,7 @@ var NP_GRID=false, NP_ROW_DEL=null;
 function npRowDel(i){ const r=NP.rows[i]; if(!r) return; try{ qeClose(); }catch(_){}
   NP_ROW_DEL={r, i}; NP.rows.splice(i,1); if(!NP.rows.length) NP.rows=[{org:"",name:"",title:""}];
   if(NP.sel>i || NP.sel>=NP.rows.length) NP.sel=Math.max(0,NP.sel-1); NP.isExample=false; $("npGrid").innerHTML=""; npChanged(true);
-  toast(`${[r.name,r.title].filter(Boolean).join(" ")||r.org||(i+1)+"번"}을(를) 뺐습니다. 미리보기 위 ↶ 되살리기로 되돌릴 수 있습니다.`); }
+  toast(`${[r.name,r.title].filter(Boolean).join(" ")||r.org||(i+1)+"번"}${krEul([r.name,r.title].filter(Boolean).join(" ")||r.org||(i+1)+"번")} 뺐습니다. 미리보기 위 ↶ 되살리기로 되돌릴 수 있습니다.`); }
 function npRowUndo(){ if(!NP_ROW_DEL) return; const {r,i}=NP_ROW_DEL; NP_ROW_DEL=null;
   if(NP.rows.length===1 && !["org","name","title"].some(k=>String(NP.rows[0][k]||"").trim())) NP.rows=[];
   NP.rows.splice(Math.min(i,NP.rows.length),0,r); NP.sel=Math.min(i,NP.rows.length-1); $("npGrid").innerHTML=""; npChanged(true); }
@@ -6344,10 +6351,10 @@ function npRenderFavs(){
     const d=new Date(f.saved), st=f.state;
     el.querySelector(".mt").textContent=`${(NP_STYLES[st.style]||NP_STYLES.fold).name} · ${st.rows?st.rows.length+"명":"모양만"} · ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
     el.querySelector(".load").disabled=!st.rows;
-    el.querySelector(".load").onclick=()=>{ npApplyState(st,false); npSyncControls(); npChanged(true); toast(`"${f.name}"을(를) 불러왔습니다.`); window.scrollTo({top:0,behavior:"smooth"}); };
+    el.querySelector(".load").onclick=()=>{ npApplyState(st,false); npSyncControls(); npChanged(true); toast(`"${f.name}"${krEul(f.name)} 불러왔습니다.`); window.scrollTo({top:0,behavior:"smooth"}); };
     el.querySelector(".shape").onclick=()=>{ npApplyState(st,true); npSyncControls(); npChanged(true); toast(`"${f.name}"의 모양을 가져왔습니다. 명단은 그대로입니다.`); };
-    if(mine) el.querySelector(".over").onclick=()=>{ const old=f.state; f.state=npSnapshot(!!old.rows); f.saved=Date.now(); if(!npSaveList(NPFAV_KEY,npFavs)){ f.state=old; toast("저장 공간이 부족합니다."); return; } npRenderFavs(); toast(`"${f.name}"을(를) 지금 내용으로 바꿨습니다.`); };
-    else el.querySelector(".keep").onclick=()=>{ npFavs.unshift({id:Date.now(), name:f.name, saved:Date.now(), state:JSON.parse(JSON.stringify(st))}); if(!npSaveList(NPFAV_KEY,npFavs)){ npFavs.shift(); toast("저장 공간이 부족합니다."); return; } npRenderFavs(); toast(`"${f.name}"을(를) 저장한 명패에 넣었습니다.`); };
+    if(mine) el.querySelector(".over").onclick=()=>{ const old=f.state; f.state=npSnapshot(!!old.rows); f.saved=Date.now(); if(!npSaveList(NPFAV_KEY,npFavs)){ f.state=old; toast("저장 공간이 부족합니다."); return; } npRenderFavs(); toast(`"${f.name}"${krEul(f.name)} 지금 내용으로 바꿨습니다.`); };
+    else el.querySelector(".keep").onclick=()=>{ npFavs.unshift({id:Date.now(), name:f.name, saved:Date.now(), state:JSON.parse(JSON.stringify(st))}); if(!npSaveList(NPFAV_KEY,npFavs)){ npFavs.shift(); toast("저장 공간이 부족합니다."); return; } npRenderFavs(); toast(`"${f.name}"${krEul(f.name)} 저장한 명패에 넣었습니다.`); };
     const del=el.querySelector(".del");
     del.onclick=()=>{ if(!del.classList.contains("armed")){ del.classList.add("armed"); del.textContent="한 번 더 누르면 삭제"; setTimeout(()=>{ if(del.isConnected){ del.classList.remove("armed"); del.textContent="삭제"; } },3000); return; }
       if(mine){ npFavs=npFavs.filter(x=>x!==f); npSaveList(NPFAV_KEY,npFavs); } else { npRecent=npRecent.filter(x=>x!==f); npSaveList(NPREC_KEY,npRecent); } npRenderFavs(); };
@@ -6364,7 +6371,7 @@ $("npFavAdd").onclick=()=>{
   const withRows=$("npFavRows").checked, name=$("npFavName").value.trim()||(withRows?npFavName():(NP_STYLES[NP.style]||{}).name+" 모양");
   npFavs.unshift({id:Date.now(), name, saved:Date.now(), state:npSnapshot(withRows)});
   if(!npSaveList(NPFAV_KEY,npFavs)){ npFavs.shift(); toast("저장 공간이 부족합니다. 안 쓰는 명패를 지워 주세요."); return; }
-  $("npFavName").value=""; npMyTab="saved"; npRenderFavs(); toast(`"${name}"을(를) 명패 마이페이지에 저장했습니다.`);
+  $("npFavName").value=""; npMyTab="saved"; npRenderFavs(); toast(`"${name}"${krEul(name)} 명패 마이페이지에 저장했습니다.`);
 };
 $("npFavName").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("npFavAdd").click(); } });
 
@@ -6804,7 +6811,7 @@ function lbRender(){
   $("lbPrev").disabled=LB.page<=0; $("lbNext").disabled=LB.page>=pages-1;
   $("lbMeta").textContent=`위 여백 ${s.top.toFixed(1)}mm · 왼쪽 여백 ${s.left.toFixed(1)}mm · 열 간격 ${s.gx}mm`;
   const msgs=[]; if(!s.fits) msgs.push({t:"bad",m:"칸 크기와 칸 수가 A4(210×297mm)를 넘습니다. 직접 입력 값을 확인해 주세요."});
-  msgs.push({t:"warn",m:"처음 한 장은 일반 A4 종이에 인쇄해 라벨지와 겹쳐 보세요. 어긋나면 아래 '인쇄 위치 보정'으로 맞춥니다."});
+  msgs.push({t:"warn",m:"처음 한 장은 일반 A4 종이에 인쇄해 라벨지와 겹쳐 보세요. 어긋나면 '1 라벨지 고르기'의 '인쇄 위치 보정'으로 맞춥니다."});
   $("lbStatus").innerHTML=""; msgs.forEach(x=>{ const d=document.createElement("div"); d.className="msg "+x.t; d.textContent=x.m; $("lbStatus").appendChild(d); });
   $("lbCustom").hidden = LB.product!=="custom";
   lbRenderMap(); lbDelLayer();
@@ -6966,9 +6973,9 @@ function lbRenderFavs(){
     const d=new Date(f.saved), pr=LB_PRODUCTS.find(p=>p.id===st.product);
     el.querySelector(".mt").textContent=`${pr?pr.name:"라벨지"} · ${st.rows?st.rows.length+"줄":"설정만"} · ${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
     el.querySelector(".load").disabled=!st.rows;
-    el.querySelector(".load").onclick=()=>{ lbSnap(`"${f.name}" 불러오기`); lbApplyFav(st,false); lbSyncCtl(); lbChanged(true); toast(`"${f.name}"을(를) 불러왔습니다.`); $("lbStage").scrollIntoView({behavior:"smooth",block:"start"}); };
+    el.querySelector(".load").onclick=()=>{ lbSnap(`"${f.name}" 불러오기`); lbApplyFav(st,false); lbSyncCtl(); lbChanged(true); toast(`"${f.name}"${krEul(f.name)} 불러왔습니다.`); $("lbStage").scrollIntoView({behavior:"smooth",block:"start"}); };
     el.querySelector(".shape").onclick=()=>{ lbApplyFav(st,true); lbSyncCtl(); lbChanged(true); toast(`"${f.name}"의 설정을 가져왔습니다. 내용은 그대로입니다.`); };
-    el.querySelector(".over").onclick=()=>{ const old=f.state; f.state=lbSnapshotFav(!!old.rows); f.saved=Date.now(); if(!npSaveList(LBFAV_KEY,lbFavs)){ f.state=old; toast("저장 공간이 부족합니다."); return; } lbRenderFavs(); toast(`"${f.name}"을(를) 지금 내용으로 바꿨습니다.`); };
+    el.querySelector(".over").onclick=()=>{ const old=f.state; f.state=lbSnapshotFav(!!old.rows); f.saved=Date.now(); if(!npSaveList(LBFAV_KEY,lbFavs)){ f.state=old; toast("저장 공간이 부족합니다."); return; } lbRenderFavs(); toast(`"${f.name}"${krEul(f.name)} 지금 내용으로 바꿨습니다.`); };
     const del=el.querySelector(".del");
     del.onclick=()=>{ if(!del.classList.contains("armed")){ del.classList.add("armed"); del.textContent="한 번 더 누르면 삭제"; setTimeout(()=>{ if(del.isConnected){ del.classList.remove("armed"); del.textContent="삭제"; } },3000); return; }
       lbFavs=lbFavs.filter(x=>x!==f); npSaveList(LBFAV_KEY,lbFavs); lbRenderFavs(); };
@@ -6982,7 +6989,7 @@ $("lbFavAdd").onclick=()=>{
   const withRows=$("lbFavRows").checked, name=$("lbFavName").value.trim()||(withRows?lbFavName():"라벨 설정");
   lbFavs.unshift({id:Date.now(), name, saved:Date.now(), state:lbSnapshotFav(withRows)});
   if(!npSaveList(LBFAV_KEY,lbFavs)){ lbFavs.shift(); toast("저장 공간이 부족합니다. 안 쓰는 라벨을 지워 주세요."); return; }
-  $("lbFavName").value=""; lbRenderFavs(); toast(`"${name}"을(를) 라벨 마이페이지에 저장했습니다.`);
+  $("lbFavName").value=""; lbRenderFavs(); toast(`"${name}"${krEul(name)} 라벨 마이페이지에 저장했습니다.`);
 };
 $("lbFavName").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); $("lbFavAdd").click(); } });
 function lbFavMerge(arr){ const have=new Set(lbFavs.map(f=>String(f.id))); const add=(arr||[]).filter(f=>f&&f.state&&typeof f.state==="object"&&!have.has(String(f.id))).map(f=>({id:Number(f.id)||Date.now()+Math.random(), name:String(f.name||"가져온 라벨").slice(0,40), saved:Number(f.saved)||Date.now(), state:f.state}));
@@ -7096,7 +7103,7 @@ function aiImport(data){
     favs=[...add,...favs]; if(!saveFavs()){ favs=favs.slice(add.length); throw new Error("저장 공간이 부족합니다. 마이페이지에서 안 쓰는 시안을 지워 주세요."); }
     if(mode!=="banner") setMode("banner");
     loadInto(add[0]); myTab="saved"; renderFavs();
-    return `AI 시안 ${add.length}개를 마이페이지에 저장하고 "${add[0].name}"을(를) 불러왔습니다.`;
+    return `AI 시안 ${add.length}개를 마이페이지에 저장하고 "${add[0].name}"${krEul(add[0].name)} 불러왔습니다.`;
   }
   if(kind==="nameplate"){
     if(mode!=="nameplate") setMode("nameplate");
@@ -7110,7 +7117,7 @@ function aiImport(data){
     } finally { npApplyState(keep,false); }
     npFavs=[...out,...npFavs]; if(!npSaveList(NPFAV_KEY,npFavs)){ npFavs=npFavs.slice(out.length); throw new Error("저장 공간이 부족합니다."); }
     npApplyState(out[0].state,false); npSyncControls(); npChanged(true); npMyTab="saved"; npRenderFavs();
-    return `AI 명패 ${out.length}개를 명패 마이페이지에 저장하고 "${out[0].name}"을(를) 불러왔습니다.`;
+    return `AI 명패 ${out.length}개를 명패 마이페이지에 저장하고 "${out[0].name}"${krEul(out[0].name)} 불러왔습니다.`;
   }
   if(mode!=="label") setMode("label");
   const out=items.map((it,i)=>{ const st=it.st, o=lbSnapshotFav(true);
@@ -7124,7 +7131,7 @@ function aiImport(data){
     return {id:now+i, name:it.name||("AI 라벨 "+(i+1)), saved:now+i, state:o}; });
   lbFavs=[...out,...lbFavs]; if(!npSaveList(LBFAV_KEY,lbFavs)){ lbFavs=lbFavs.slice(out.length); throw new Error("저장 공간이 부족합니다."); }
   lbSnap("AI 라벨 불러오기"); lbApplyFav(out[0].state,false); lbSyncCtl(); lbChanged(true); lbRenderFavs();
-  return `AI 라벨 ${out.length}개를 라벨 마이페이지에 저장하고 "${out[0].name}"을(를) 불러왔습니다.`;
+  return `AI 라벨 ${out.length}개를 라벨 마이페이지에 저장하고 "${out[0].name}"${krEul(out[0].name)} 불러왔습니다.`;
 }
 document.addEventListener("click",e=>{ const b=e.target.closest && e.target.closest(".ai-req,.ai-paste"); if(!b) return; e.preventDefault();
   if(b.classList.contains("ai-req")) aiReq(); else aiOpen("", false); });
@@ -7397,8 +7404,10 @@ cpScan(document);
 
 /* v130: 모든 시안 초기화 — 현수막·입간판·명패·라벨 작업을 처음 상태로 (마이페이지 저장 시안·PRO 해제·최근 색은 그대로) */
 (function(){ const b=$("gpAllRst"); if(!b) return; let tm=null; const lab=b.textContent;
-  b.onclick=()=>{ if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent="한 번 더 누르면 모두 초기화"; toast("현수막·입간판·명패·라벨 작업 내용이 모두 지워집니다. 마이페이지에 저장한 시안은 그대로 남습니다."); clearTimeout(tm); tm=setTimeout(()=>{ b.classList.remove("armed"); b.textContent=lab; }, 4000); return; }
-    clearTimeout(tm); const KEYS=["banner-maker-v1","gp-nameplate-v1","gp-nameplate-v2","gp-label-v1","gp-mode","gp-reset","gp-mtab"];
+  b.onclick=()=>{ if(!b.classList.contains("armed")){ b.classList.add("armed"); toast("현수막·입간판·명패·라벨 작업 내용이 모두 지워집니다. 마이페이지에 저장한 시안은 그대로 남습니다."); clearInterval(tm); let left=8;
+      const tick=()=>{ b.textContent=`한 번 더 누르면 모두 초기화 (${left})`; };
+      tick(); tm=setInterval(()=>{ left--; if(left<=0){ clearInterval(tm); b.classList.remove("armed"); b.textContent=lab; return; } tick(); }, 1000); return; }
+    clearInterval(tm); const KEYS=["banner-maker-v1","gp-nameplate-v1","gp-nameplate-v2","gp-label-v1","gp-mode","gp-reset","gp-mtab"];
     try{ const set=Storage.prototype.setItem; Storage.prototype.setItem=function(k,v){ if(this===localStorage && KEYS.includes(k)) return; return set.call(this,k,v); }; }catch(_){}
     try{ KEYS.forEach(k=>localStorage.removeItem(k)); }catch(_){}
     window.__gpLeave=true; location.reload(); }; })();
