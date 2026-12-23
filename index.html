@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v127</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v128</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -655,7 +655,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v127</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v128</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -1731,7 +1731,11 @@ function bSplitApply(m, st){
   const nat=items.map(it=>{ const T=mkT(it, fitText(it.t, tsOf(it), 1e9, innerH, pct, false, fx)); return {T, w:wOf(T)}; });
   const pad=it=>2*CM+Math.round(nat[0].T.size*0.7);
   const need=nat.map((n,i)=>n.w+pad(i)), tot=need.reduce((p,q)=>p+q,0);
-  const ws = tot<=W ? need.map(v=>v+(W-tot)/N) : need.map(v=>v*W/tot);
+  /* v128: 디자인 안내형은 항목을 가운데로 모아 간격을 좁힘 (첫 항목은 오른쪽, 끝 항목은 왼쪽 맞춤 → 각각 옮기기는 그대로) */
+  const G=Math.round((nat[0].T.size||400)*1.2), cmp=!!(DESIGNS[st.design]&&DESIGNS[st.design].plain) && N>=2 && tot+(N-2)*G<=W;
+  let ws;
+  if(cmp){ ws=need.map((v,i)=>i>0&&i<N-1?v+G:v); const R=W-ws.reduce((p,q)=>p+q,0); ws[0]+=R/2; ws[N-1]+=R/2; }
+  else ws = tot<=W ? need.map(v=>v+(W-tot)/N) : need.map(v=>v*W/tot);
   const bx=[]; { let acc=x0; for(let i=0;i<N-1;i++){ acc+=ws[i]; bx.push(Math.round(acc)); } }
   // 칸 경계 넣기
   for(const b of bx){ let acc=0, j=-1; for(let q=0;q<m.cols.length;q++){ if(b>acc+1 && b<acc+m.cols[q]-1){ j=q; break; } acc+=m.cols[q]; } if(j<0) continue;
@@ -1746,6 +1750,8 @@ function bSplitApply(m, st){
   const geo=items.map((it,i)=>{ const c0=edges[i], c1=edges[i+1], x=colX(c0), w=colX(c1)-x; return {c0,c1,x,w,innerW:w-2*CM-Math.round((T0.size||400)*0.1)}; });
   let Ts=items.map((it,i)=>fitIn(it, geo[i].innerW));
   const plain=Ts.filter(T=>hfOf(T.marks)<=1), sMin=Math.min(...(plain.length?plain:Ts).map(T=>T.size));  // 글자를 키운 항목 때문에 다른 항목까지 작아지지 않게 if(Ts.some(T=>T.size>sMin*1.04)) Ts=items.map((it,i)=>Ts[i].size>sMin*1.04 ? fitIn(it, geo[i].innerW, sMin) : Ts[i]);
+  if(cmp){ Ts[0]={...Ts[0], style:{...Ts[0].style, align:"RIGHT"}, rightM:Math.round(G/2), indent:0};
+    Ts[N-1]={...Ts[N-1], style:{...Ts[N-1].style, align:"LEFT"}, indent:Math.round(G/2), rightM:0}; }
   const subs=items.map((it,i)=>{ const g=geo[i], T=Ts[i];
     const b={...(X.b||{})}; if(i>0) b.l=null; if(i<N-1) b.r=null;
     return {...X, c:g.c0, cs:g.c1-g.c0, x:g.x, w:g.w, b, text:T, bi:it.i, mvX:undefined, mvY:undefined}; });
