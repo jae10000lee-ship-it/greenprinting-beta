@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v131</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v132</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -657,7 +657,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v131</span><button type="button" class="btn gpAllRst" id="gpAllRst" title="현수막·입간판·명패·라벨 작업을 모두 처음 상태로 (마이페이지 저장 시안은 그대로)">↺ 모든 시안 초기화</button></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v132</span><button type="button" class="btn gpAllRst" id="gpAllRst" title="현수막·입간판·명패·라벨 작업을 모두 처음 상태로 (마이페이지 저장 시안은 그대로)">↺ 모든 시안 초기화</button></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -4164,8 +4164,8 @@ function pvEdgeHandles(ctx,x,y,w,h,d){ ctx.save(); ctx.setLineDash([]); ctx.fill
   [[x+w/2,y],[x+w/2,y+h],[x,y+h/2],[x+w,y+h/2]].forEach(([u,v],i)=>{ const rw=i<2?2*a+4*d:2*a, rh=i<2?2*a:2*a+4*d; ctx.fillRect(u-rw/2,v-rh/2,rw,rh); ctx.strokeRect(u-rw/2,v-rh/2,rw,rh); }); ctx.restore(); }
 const EDGE_CUR={e:"ew-resize",w:"ew-resize",n:"ns-resize",s:"ns-resize"};
 const emStClamp=v=>Math.max(15,Math.min(600,Math.round(v)));
-function pvTag(ctx, x, y, text, d, W){ if(window.TE && TE.on) return; ctx.save(); ctx.setLineDash([]); ctx.font=`700 ${11*d}px 'Noto Sans KR', sans-serif`; const tw=ctx.measureText(text).width+12*d, th=18*d;
-  let tx=Math.max(0,Math.min(W-tw, x)), ty=y-th-2*d; if(ty<0) ty=y+2*d;
+function pvTag(ctx, x, y, text, d, W, bh){ window.PVTAG_DN=0; window.PVTAG_TXT=""; if(window.TE && TE.on) return; ctx.save(); ctx.setLineDash([]); ctx.font=`700 ${11*d}px 'Noto Sans KR', sans-serif`; const tw=ctx.measureText(text).width+12*d, th=18*d;
+  let tx=Math.max(0,Math.min(W-tw, x)), ty=y-th-2*d; if(ty<0){ if(bh){ window.PVTAG_TXT=text; ctx.restore(); return; } ty=y+2*d; }  /* v132: 위에 자리가 없으면 시안 위에 그리지 않고 떠 있는 도구 줄에 표시 */
   ctx.fillStyle="#E8590C"; if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(tx,ty,tw,th,9*d); ctx.fill(); } else ctx.fillRect(tx,ty,tw,th);
   ctx.fillStyle="#fff"; ctx.textBaseline="middle"; ctx.fillText(text, tx+6*d, ty+th/2+0.5*d); ctx.restore(); }
 function pvHandle(ctx, x, y, d){ ctx.save(); ctx.setLineDash([]); ctx.fillStyle="#fff"; ctx.strokeStyle="#E8590C"; ctx.lineWidth=2*d; ctx.fillRect(x-6*d,y-6*d,12*d,12*d); ctx.strokeRect(x-6*d,y-6*d,12*d,12*d);
@@ -4174,7 +4174,7 @@ function bnMark(){ const cv=$("pv"), m=render.m; try{ pvRangeMark(); }catch(e){}
   ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.strokeStyle="#E8590C"; ctx.lineWidth=2*d; ctx.setLineDash([5*d,4*d]);
   if(PVSEL.multi && PVSEL.multi.length>1) for(const k2 of PVSEL.multi){ if(k2===PVSEL.key) continue; const b2=bnKeyBox(k2); if(b2) for(const c of b2.cs) ctx.strokeRect((c.x+m.m)*k+2*d, (c.y+m.m)*k+2*d, c.w*k-4*d, c.h*k-4*d); }
   if(PVSEL.key){ const b=bnKeyBox(PVSEL.key); if(b){ for(const c of b.cs) ctx.strokeRect((c.x+m.m)*k+2*d, (c.y+m.m)*k+2*d, c.w*k-4*d, c.h*k-4*d);
-      pvTag(ctx, b.x*k+2*d, b.y*k+2*d, PVSEL.key==="arrow" ? (bnFree()?"화살표 · 끌어서 옮기기 · 모서리 □로 크기":"화살표 · 모서리 □로 크기, 아래 단추로 색") : `${bnNm(PVSEL.key)} · 끌어서 옮기기${bnSizable(PVSEL.key)?" · 모서리 □로 글자 크기":""}`, d, cv.width);
+      pvTag(ctx, b.x*k+2*d, b.y*k+2*d, PVSEL.key==="arrow" ? (bnFree()?"화살표 · 끌어서 옮기기 · 모서리 □로 크기":"화살표 · 모서리 □로 크기, 아래 단추로 색") : `${bnNm(PVSEL.key)} · 끌어서 옮기기${bnSizable(PVSEL.key)?" · 모서리 □로 글자 크기":""}`, d, cv.width, b.h*k-4*d);
       if(bnSizable(PVSEL.key)) pvHandle(ctx, (b.x+b.w)*k-8*d, (b.y+b.h)*k-8*d, d); } }
   if(PVSEL.em){ const r=bnEmRects().find(r=>r.e===PVSEL.em); if(r){ ctx.strokeRect(r.x*k, r.y*k, r.w*k, r.h*k); pvTag(ctx, r.x*k, r.y*k, (PVSEL.em.badge?"경축 배지 · 끌어서 옮기기 · 모서리 □로 크기":PVSEL.em.arrow?"화살표 · 끌어서 옮기기 · 우클릭으로 방향·색":"엠블럼 · 모서리 □ 비례 · 옆 손잡이 가로만 · 위아래 손잡이 세로만"), d, cv.width); pvEdgeHandles(ctx, r.x*k, r.y*k, r.w*k, r.h*k, d); pvHandle(ctx, (r.x+r.w)*k, (r.y+r.h)*k, d); } }
   ctx.restore(); }
@@ -4261,6 +4261,7 @@ function bnFloat(){ const f=$("pvFloat"), cv=$("pv"), m=render.m; if(!f) return;
     if(PVSEL.key==="arrow"){ html+=`<span class="pf-sep"></span><span class="pf-l">가로</span><button type="button" data-pf="rt-" aria-label="화살표 짧게">−</button>${qeNum("가로 길이",(+((S.arrow||{}).rt)||100)+"%","rt","pf-nw")}<button type="button" data-pf="rt+" aria-label="화살표 길게">+</button>`; }
     if(PVSEL.key==="arrow"){ const cur=(S.arrow&&S.arrow.color)||""; const dft=(DESIGNS[S.design]&&DESIGNS[S.design].a)||"#224970";
       html+=`<span class="pf-sep"></span><span class="pf-l">색</span><input type="color" class="pf-col" value="${(cur||dft).toLowerCase()}" aria-label="화살표 색">`+(cur?`<button type="button" data-pfc="" title="시안 색으로">↺</button>`:""); } }
+  const tagUp = PVSEL.key && !PVSEL.em && window.PVTAG_TXT;  /* 안내 꼬리표는 미리보기 아래 안내 줄에 같은 내용이 있음 */
   f.innerHTML=html; f.hidden=false;
   { const pc=f.querySelector(".pf-col"); if(pc) pc.addEventListener("change",()=>{ S.arrow={...(S.arrow||{}), color:pc.value}; arSync(); changed(); }); }
   const sc=render.sc, st=f.parentElement, sr=st.getBoundingClientRect(), cr=cv.getBoundingClientRect();
@@ -4269,6 +4270,7 @@ function bnFloat(){ const f=$("pvFloat"), cv=$("pv"), m=render.m; if(!f) return;
   f.style.left=Math.max(4,Math.min(st.clientWidth-fw-4, left))+"px";
   let tp=Math.min(top, cr.bottom-sr.top+4); const bt=cr.top-sr.top+box.y*sc, bb=cr.top-sr.top+(box.y+box.h)*sc;
   if(tp < bb+2 && bt-fh-6 >= 0) tp=bt-fh-6;   // v113: 고른 것을 가리지 않게 위로
+  else if(tagUp){ if(bt-fh-4 >= 0) tp=bt-fh-4; else { tp=cr.bottom-sr.top+6; f.style.left=Math.max(4, cr.left-sr.left)+"px"; } }   // v132: 맨 위 칸(위에 자리 없음)은 도구 줄을 시안 위 여백이나 시안 아래로 → 시안 글자를 가리지 않게
   f.style.top=tp+"px"; }
 (function(){
   const f=$("pvFloat");
