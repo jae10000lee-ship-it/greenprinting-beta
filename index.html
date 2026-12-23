@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v128</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1F6E4A"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="그린프린팅"><link rel="apple-touch-icon" href="icons/apple-180.png"><link rel="icon" type="image/png" href="icons/icon-192.png"></head><body><title>그린프린팅 편집기 v129</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="gp-share-editor" content="1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -655,7 +655,7 @@ body.te-il .te-sheet{height:auto;max-height:46%;padding-top:8px}
 
 <div class="wrap">
   <header class="top">
-    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v128</span></h1>
+    <h1>그린프린팅 편집기<span class="edBadge" id="edBadge">PRO</span><span class="verBadge" title="프로그램 버전">v129</span></h1>
     <button class="btn" type="button" id="goPro" hidden style="align-self:center">🔑 PRO 전환</button>
     <button class="btn" type="button" id="goMy" style="margin-left:auto;align-self:center">마이페이지 <span id="myCount" style="color:var(--muted);font-weight:400"></span></button>
     <p id="modeDesc">문구를 넣고 시안을 고르면 그린프린팅 규격에 맞춘 한글(HWPX) 파일이 만들어집니다.</p>
@@ -1245,6 +1245,7 @@ const S = {
   emblems:[], isExample:true
 };
 const S_DEF0 = JSON.parse(JSON.stringify(S));
+const STAND_EX_BOTTOM="▣ 일 시 : 2020. 3월 ~ 12월\n▣ 장 소 : 구청 부동산정보과";
 const imgCache = new Map();
 
 function store(){
@@ -3265,15 +3266,15 @@ const SP_PLAIN_NAME={sp_ribbon:["리본 제목 안내형","분홍 리본 제목 
   sp_up:["위쪽 사선 안내형","위쪽 두 모서리 4색 띠 · 아래는 색 없음"], sp_upB:["위쪽 사선 안내형 B","위쪽 두 모서리 초록·파랑 띠"], sp_cross:["엇갈림 사선 안내형","엇갈리는 4색 띠 · 가는 삼각선"],
   sp_crossSym:["엇갈림 사선 안내형 대칭","위쪽 두 모서리 엇갈림 띠 · 좌우 대칭"], sp_medal:["네모 무늬 안내형","왼쪽 위·오른쪽 아래 하늘색 네모 무늬"], sp_medalSym:["네모 무늬 안내형 대칭","위쪽 두 모서리 하늘색 네모 무늬"]};
 const SP_PLAIN_SAMPLE={
-  sp_ribbon:{top:"2026 겨울철 안전 캠페인", main:"화재 예방 안전점검의 날", hl:"화재 예방", bottom:"일시 : 12. 22.(화) 14:00\n장소 : 노원구청 광장"},
-  sp_diag:{top:"서울특별시 노원구", main:"연말연시 다중밀집지역 질서유지 캠페인", hl:"질서유지", bottom:"일시 : 12. 31.(목) 18:00\n장소 : 노원역 문화의 거리"},
-  sp_diagB:{top:"노원구 안전도시과", main:"2026 노원구 안전체험 한마당", hl:"안전체험 한마당", bottom:"일시 : 5. 16.(토) 10:00 ~ 16:00\n장소 : 노원구청 광장"},
-  sp_up:{top:"서울특별시 노원구", main:"구민과 함께하는 지진 대피 훈련", hl:"지진 대피 훈련", bottom:"일시 : 10. 14.(수) 14:00\n장소 : 노원구청 일대"},
-  sp_upB:{top:"노원구 안전도시과", main:"우리 동네 안전지킴이 발대식", hl:"안전지킴이", bottom:"일시 : 3. 5.(목) 15:00\n장소 : 노원구청 대강당"},
-  sp_cross:{top:"서울특별시 노원구", main:"2026 안전한국훈련 구민 참여 행사", hl:"안전한국훈련", bottom:"일시 : 11. 4.(수) 10:00\n장소 : 노원구청 광장"},
-  sp_crossSym:{top:"서울특별시 노원구", main:"겨울철 자연재난 대비 합동 점검", hl:"자연재난 대비", bottom:"일시 : 12. 10.(목) 10:00\n장소 : 관내 취약시설"},
-  sp_medal:{top:"우리 동네 안전지도 공모전", main:"2026 안전지도 공모전 시상식", hl:"시상식", bottom:"일시 : 12. 18.(금) 15:00\n장소 : 노원구청 대강당"},
-  sp_medalSym:{top:"노원구 어린이 안전 그림 그리기", main:"어린이 안전 그림 전시회", hl:"전시회", bottom:"기간 : 12. 21.(월) ~ 12. 31.(목)\n장소 : 노원구청 1층 로비"}};
+  sp_ribbon:{top:"2026 겨울철 안전 캠페인", main:"화재 예방 안전점검의 날", hl:"화재 예방", bottom:"▣ 일 시 : 12. 22.(화) 14:00\n▣ 장 소 : 노원구청 광장"},
+  sp_diag:{top:"서울특별시 노원구", main:"연말연시 다중밀집지역 질서유지 캠페인", hl:"질서유지", bottom:"▣ 일 시 : 12. 31.(목) 18:00\n▣ 장 소 : 노원역 문화의 거리"},
+  sp_diagB:{top:"노원구 안전도시과", main:"2026 노원구 안전체험 한마당", hl:"안전체험 한마당", bottom:"▣ 일 시 : 5. 16.(토) 10:00 ~ 16:00\n▣ 장 소 : 노원구청 광장"},
+  sp_up:{top:"서울특별시 노원구", main:"구민과 함께하는 지진 대피 훈련", hl:"지진 대피 훈련", bottom:"▣ 일 시 : 10. 14.(수) 14:00\n▣ 장 소 : 노원구청 일대"},
+  sp_upB:{top:"노원구 안전도시과", main:"우리 동네 안전지킴이 발대식", hl:"안전지킴이", bottom:"▣ 일 시 : 3. 5.(목) 15:00\n▣ 장 소 : 노원구청 대강당"},
+  sp_cross:{top:"서울특별시 노원구", main:"2026 안전한국훈련 구민 참여 행사", hl:"안전한국훈련", bottom:"▣ 일 시 : 11. 4.(수) 10:00\n▣ 장 소 : 노원구청 광장"},
+  sp_crossSym:{top:"서울특별시 노원구", main:"겨울철 자연재난 대비 합동 점검", hl:"자연재난 대비", bottom:"▣ 일 시 : 12. 10.(목) 10:00\n▣ 장 소 : 관내 취약시설"},
+  sp_medal:{top:"우리 동네 안전지도 공모전", main:"2026 안전지도 공모전 시상식", hl:"시상식", bottom:"▣ 일 시 : 12. 18.(금) 15:00\n▣ 장 소 : 노원구청 대강당"},
+  sp_medalSym:{top:"노원구 어린이 안전 그림 그리기", main:"어린이 안전 그림 전시회", hl:"전시회", bottom:"▣ 기 간 : 12. 21.(월) ~ 12. 31.(목)\n▣ 장 소 : 노원구청 1층 로비"}};
 const SP_PLAIN={};
 for(const [k,d] of Object.entries(SPECIAL_DESIGNS)){ const [name,desc]=SP_PLAIN_NAME[k], med=k.startsWith("sp_medal");
   SP_PLAIN["c_"+k]={...d, special:false, plain:true, set:"canvas", name, desc, fields:[], noBottom:false, bottomHint:SP_INFO, labels:k==="sp_ribbon"?{top:"리본 속 글자"}:{}, sample:SP_PLAIN_SAMPLE[k],
@@ -3911,12 +3912,18 @@ $("frW").onchange=e=>frSet({w:+e.target.value}); $("frType").onchange=e=>frSet({
 function bnFontSet(k, f){ const o={...(S.ff||{})}; const D=DESIGNS[S.design]||{}, dfn=(D.text&&D.text[k]&&D.text[k].font)||""; if(!f || f===dfn) delete o[k]; else o[k]=f; S.ff=o; syncStyleCtl(); try{ loadFallbacks([f||dfn], String(S[k]||"").slice(0,200)).then(()=>scheduleRender()); }catch(_){ } changed(); }
 document.querySelectorAll("select[data-ff]").forEach(el=>el.addEventListener("change",()=>bnFontSet(el.dataset.ff, el.value)));
 /* 아랫줄 항목 편집 (현수막) */
-const B_PH=["일시 : 2026. 12. 15.(화) 14:00","장소 : 구청 대강당","주관 : ○○과","협력 : ○○센터"];
+const B_PH=["▣ 일 시 : 2026. 12. 15.(화) 14:00","▣ 장 소 : 구청 대강당","▣ 주 관 : ○○과","▣ 협 조 : ○○센터"];
 const B_LABELS=["일 시","장 소","기 간","시 행","대 상","주 최","주 관","협 조","후 원","문 의","운영장소","신청방법"];
 const B_BULS=["▣","■","□","●","○","◆","◇","※","▶","-"];
 const B_HEAD=/^\s*([▣■□●○◆◇※▶▷►•·\-–◎★☆]+)\s*/;
 function bSplitItem(t){ t=String(t||""); const m=t.match(B_HEAD), bul=m?m[1]:"", rest=m?t.slice(m[0].length):t.trim(); const q=rest.match(/^([^:：]{1,8}?)\s*[:：]\s*(.*)$/); return {bul, label:q?q[1].trim():"", body:q?q[2]:rest}; }
 function bJoin(o){ return (o.bul?o.bul+" ":"")+(o.label?o.label+" : ":"")+(o.body||""); }
+/* v129: 두 글자 항목 이름 띄어쓰기를 맞춤 (일 시 / 장소 → 일 시 / 장 소) → 값 시작 위치가 나란히 */
+function bNormLabels(txt){ const L=String(txt||"").split("\n"), P=L.map(bSplitItem);
+  if(!P.some(o=>/^[가-힣] [가-힣]$/.test(o.label))) return txt;
+  return L.map((t,i)=>{ const lb=P[i].label; return /^[가-힣]{2}$/.test(lb) ? t.replace(lb, lb[0]+" "+lb[1]) : t; }).join("\n"); }
+function bNormNow(){ const n=bNormLabels(S.bottom); if(n===S.bottom) return false; S.bottom=n; $("t_bottom").value=n; try{ bItemsUI(); }catch(_){} changed(); return true; }
+document.addEventListener("change", e=>{ const t=e.target; if(t && (t.id==="t_bottom" || (t.matches && t.matches("#bItems input[data-bi], #bItems select")))) setTimeout(bNormNow,0); });
 function bDefBul(L){ for(const t of L){ const b=bSplitItem(t).bul; if(b) return b; } return "▣"; }
 function bOn(){ return S.kind==="banner" && S.bSplit!==false && !(DESIGNS[S.design]||{}).noBottom; }
 function bLines(){ return String(S.bottom||"").split("\n"); }
@@ -3931,11 +3938,11 @@ function bItemsUI(){
   if(!String(S.bottom||"").includes("\n")){ const its=itemsOf(String(S.bottom||"").trim()); if(its.length>1){ S.bottom=its.join("\n"); $("t_bottom").value=S.bottom; } }
   // v98에서 자동으로 켰던 '아랫줄 넓게'를 되돌림 (엠블럼이 아랫줄 높이까지 내려올 수 있게)
   if(!S.bwFix){ if(S.wide && S.wide.bottom===true){ const w={...S.wide}; delete w.bottom; S.wide=w; } S.bwFix=1; }
-  let L=bLines(); while(L.length<2) L.push("");
+  const SPD=!!(DESIGNS[S.design]||{}).special; let L=bLines(); while(L.length<(SPD?1:2)) L.push("");
   const act=document.activeElement;
   if(box.contains(act) && box.querySelectorAll(".bit").length===L.length){ box.querySelectorAll("input[data-bi]").forEach(el=>{ if(el!==act) el.value=L[+el.dataset.bi]||""; }); box.querySelectorAll("select[data-bpre],#bAddPre").forEach(x=>x.value=""); box.querySelectorAll("select[data-bbul]").forEach(x=>x.value="?"); return; }
   const BI=S.bIs||[], fo=FONTS.map(f=>`<option value="${f}">${f}</option>`).join("");
-  box.innerHTML = L.map((t,i)=>`<div class="bit" data-i="${i}"><span class="bn" aria-hidden="true">${i+1}</span><input type="text" data-bi="${i}" aria-label="아랫줄 항목 ${i+1}" placeholder="${B_PH[Math.min(i,B_PH.length-1)]}" value="${esc(t)}"><div class="bctl"><button type="button" data-bsym="${i}" title="문자표 · 기호 넣기 (Ctrl+F10)">※</button><input type="color" data-bc="${i}" title="이 항목 글자 색" aria-label="항목 ${i+1} 글자 색" value="${(BI[i]&&BI[i].color)||bBaseColor()}"><select class="fsel" data-bf="${i}" aria-label="항목 ${i+1} 글꼴"><option value="">아랫줄 글꼴</option>${fo}</select><select class="fsel bpre" data-bpre="${i}" aria-label="항목 ${i+1} 자주 쓰는 항목"><option value="">자주 쓰는 항목</option>${B_LABELS.map(l=>`<option value="${l}">${l}</option>`).join("")}</select><select class="fsel bbul" data-bbul="${i}" aria-label="항목 ${i+1} 머리기호" title="이 항목의 머리기호 (하나만)"><option value="?">기호</option>${B_BULS.map(b=>`<option value="${b}">${b}</option>`).join("")}<option value="">없음</option></select><button type="button" data-bclr="${i}" title="이 항목 글자 지우기">지우기</button><button type="button" class="bdel" data-bdel="${i}" title="이 항목 칸 없애기" aria-label="항목 ${i+1} 없애기">✕ 칸 없애기</button></div></div>`).join("")
+  box.innerHTML = L.map((t,i)=>`<div class="bit" data-i="${i}"><span class="bn" aria-hidden="true">${i+1}</span><input type="text" data-bi="${i}" aria-label="아랫줄 항목 ${i+1}" placeholder="${SPD?"예: 서울특별시 노원구":B_PH[Math.min(i,B_PH.length-1)]}" value="${esc(t)}"><div class="bctl"><button type="button" data-bsym="${i}" title="문자표 · 기호 넣기 (Ctrl+F10)">※</button><input type="color" data-bc="${i}" title="이 항목 글자 색" aria-label="항목 ${i+1} 글자 색" value="${(BI[i]&&BI[i].color)||bBaseColor()}"><select class="fsel" data-bf="${i}" aria-label="항목 ${i+1} 글꼴"><option value="">아랫줄 글꼴</option>${fo}</select><select class="fsel bpre" data-bpre="${i}" aria-label="항목 ${i+1} 자주 쓰는 항목"><option value="">자주 쓰는 항목</option>${B_LABELS.map(l=>`<option value="${l}">${l}</option>`).join("")}</select><select class="fsel bbul" data-bbul="${i}" aria-label="항목 ${i+1} 머리기호" title="이 항목의 머리기호 (하나만)"><option value="?">기호</option>${B_BULS.map(b=>`<option value="${b}">${b}</option>`).join("")}<option value="">없음</option></select><button type="button" data-bclr="${i}" title="이 항목 글자 지우기">지우기</button><button type="button" class="bdel" data-bdel="${i}" title="이 항목 칸 없애기" aria-label="항목 ${i+1} 없애기">✕ 칸 없애기</button></div></div>`).join("")
     + `<div class="bctl"><button type="button" class="badd" id="bAdd">＋ 빈 항목 추가</button><select class="fsel" id="bAddPre" aria-label="자주 쓰는 항목 추가"><option value="">＋ 자주 쓰는 항목 추가</option>${B_LABELS.map(l=>`<option value="${l}">${l}</option>`).join("")}</select></div>`;
   box.querySelectorAll("select[data-bf]").forEach(el=>{ el.value=(BI[+el.dataset.bf]&&BI[+el.dataset.bf].font)||""; });
 }
@@ -4022,7 +4029,8 @@ function kindSwitch(k){ if(!KINDS[k]) return; const from=KIND_GRP(S.kind), to=KI
   const sv=S.slots[to];
   if(sv){ kindLoad(sv); }
   else { const keep={}; KIND_CARRY.concat(KIND_STYLE).forEach(x=>keep[x]=JSON.parse(JSON.stringify(S[x]??null))); kindLoad({...JSON.parse(JSON.stringify(S_DEF0)), ...keep, isExample:S.isExample});
-    S.kind=k; [S.w,S.h]=KINDS[k].presets[0]; S.paper=false; S.design=designFor(k,S.design); }
+    S.kind=k; [S.w,S.h]=KINDS[k].presets[0]; S.paper=false; S.design=designFor(k,S.design);
+    if(to!=="banner" && S.isExample && S.bottom===EXAMPLE.bottom.replace(/    /g,"\n")) S.bottom=STAND_EX_BOTTOM; else bNormLabels(S.bottom)!==S.bottom && (S.bottom=bNormLabels(S.bottom)); }
   kindAfter(); toast(`${KINDS[k].name}${krRo(KINDS[k].name)} 바꿨습니다. ${KINDS[from==="banner"?"banner":"stand"].name} 설정은 따로 그대로 남아 있습니다.`); }
 /* 다른 쪽(현수막↔입간판) 문구·엠블럼·글자 색을 가져오기 */
 function kindImport(){ const other = KIND_GRP(S.kind)==="banner" ? "stand" : "banner", sv=S.slots&&S.slots[other];
@@ -6883,7 +6891,7 @@ function gpReset(m){ const fresh=o=>JSON.parse(JSON.stringify(o)), wipe=(T,D)=>{
   try{ if(typeof ilEnd==="function") ilEnd(); }catch(_){} try{ qeClose(); }catch(_){} try{ ctxClose(); }catch(_){}
   if(m==="banner"){ // 지금 보고 있는 쪽(현수막 / 입간판)만 처음으로. 다른 쪽 작업은 그대로 둠
     const grp=KIND_GRP(S.kind), kind=S.kind, sl={...(S.slots||{})}; wipe(S, S_DEF0); delete sl[grp]; S.slots=sl; S.emblems=[];
-    if(grp!=="banner"){ S.kind=kind; [S.w,S.h]=KINDS[kind].presets[0]; S.paper=false; S.design=designFor(kind,S.design); }
+    if(grp!=="banner"){ S.kind=kind; [S.w,S.h]=KINDS[kind].presets[0]; S.paper=false; S.design=designFor(kind,S.design); S.bottom=STAND_EX_BOTTOM; }
     PVSEL.key=null; PVSEL.em=null; PVSEL.multi=null; renderKinds(); renderDesigns(); syncFields(); addBuiltin("symbol"); renderEmblems(); try{ kindLinkSync(); }catch(_){} try{ store(); }catch(_){} rstLabel(); scheduleRender(); return; }
   if(m==="nameplate"){ const keep=NP.modePref; wipe(NP, NP_DEF0); if(keep) NP.modePref=keep; NP.rows=[{org:"노원구청", title:"안전도시과장", name:"홍길동"}]; NP.isExample=false; NP.sel=0; NP.top=["org"]; NP.bottom=["title","name"];
     NP.emblems=[npSym("left","top")]; NP.fdx={}; try{ NPSEL.em=null; NPSEL.row=null; }catch(_){} npNormalize();
